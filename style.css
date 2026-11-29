@@ -502,7 +502,7 @@ a {
     border-radius: 8px;
 }
 
-.no-results h3 {
+.no-results h2 {
     margin-bottom: 8px;
 }
 
@@ -613,12 +613,14 @@ a {
     color: var(--red);
 }
 
-.welcome-card h2 {
+.welcome-card h2,
+.welcome-card .welcome-title {
     margin: 12px 0;
     font-size: clamp(1.5rem, 6vw, 2rem);
+    font-weight: 800;
 }
 
-.welcome-card > p:not(.welcome-brand) {
+.welcome-card > p:not(.welcome-brand):not(.welcome-title) {
     margin: 0 auto 24px;
     color: var(--muted);
 }
@@ -1490,7 +1492,7 @@ body {
         font-size: 16px;
     }
 }
-\n
+
 /* Visible feedback contact email */
 .feedback-email {
     margin-top: 18px;
@@ -2346,5 +2348,159 @@ body {
 
     .hero-headline {
         font-size: 2.5rem;
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY AND GUIDE ENHANCEMENTS
+   ========================================= */
+
+/* Skip link is hidden until focused by keyboard users. */
+.skip-link {
+    position: absolute;
+    top: 0;
+    left: -9999px;
+    z-index: 5000;
+    padding: 12px 18px;
+    border-radius: 0 0 8px 0;
+    background: var(--sky-blue);
+    color: #07111a;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    left: 0;
+    outline: 2px solid var(--red);
+    outline-offset: 2px;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--sky-blue);
+    outline-offset: 3px;
+}
+
+/* App card action buttons. */
+.app-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.app-card-actions .app-download-button {
+    margin-top: 0;
+}
+
+.app-details-button {
+    border: 1px solid var(--sky-blue);
+    background: transparent;
+    color: var(--sky-blue);
+}
+
+.app-details-button:hover {
+    background: var(--sky-blue);
+    color: #07111a;
+    opacity: 1;
+}
+
+/* Guide promotion section on the homepage. */
+.guide-promotion .container {
+    max-width: 900px;
+}
+
+.guide-card {
+    margin-top: 22px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+}
+
+.guide-card h3 {
+    margin-top: 0;
+    color: var(--white);
+}
+
+.guide-card p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+/* Guide pages. */
+.guide-page .legal-content {
+    line-height: 1.85;
+}
+
+.guide-toc {
+    margin: 30px 0;
+    padding: 20px 22px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(135, 206, 235, 0.05);
+}
+
+.guide-toc-title {
+    margin: 0 0 12px;
+    color: var(--sky-blue);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.guide-toc ol {
+    margin: 0;
+    padding-left: 22px;
+}
+
+.guide-toc li {
+    margin-bottom: 7px;
+}
+
+.guide-section {
+    margin-top: 36px;
+    scroll-margin-top: 90px;
+}
+
+.guide-note {
+    margin: 24px 0;
+    padding: 16px 18px;
+    border-left: 3px solid var(--red);
+    border-radius: 0 10px 10px 0;
+    background: rgba(224, 32, 53, 0.08);
+    color: var(--white) !important;
+}
+
+.guide-example {
+    margin: 18px 0;
+    padding: 14px 16px;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    background: rgba(135, 206, 235, 0.06);
+}
+
+.guide-page .legal-back {
+    margin-top: 44px;
+}
+
+/* Seventh mobile navigation link. */
+body nav#site-navigation.is-open a:nth-child(7) {
+    transition-delay: 0.90s;
+}
+
+@media (max-width: 600px) {
+    .guide-card {
+        padding: 20px 18px;
+    }
+
+    .guide-card .hero-button {
+        width: 100%;
+        text-align: center;
+    }
+
+    .guide-toc {
+        padding: 18px 16px;
     }
 }

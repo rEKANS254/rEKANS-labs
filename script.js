@@ -21,6 +21,60 @@ const welcomeTitle = document.getElementById("welcome-title");
 const welcomeMessage = document.getElementById("welcome-message");
 const welcomeButton = document.getElementById("welcome-continue");
 
+let previouslyFocusedElement = null;
+
+function getWelcomeFocusableElements() {
+    if (!welcomeScreen || typeof welcomeScreen.querySelectorAll !== "function") {
+        return [];
+    }
+
+    return Array.from(
+        welcomeScreen.querySelectorAll(
+            'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+    );
+}
+
+function closeWelcome() {
+    if (!welcomeScreen) return;
+
+    welcomeScreen.hidden = true;
+    document.body.classList.remove("welcome-active");
+
+    if (
+        previouslyFocusedElement &&
+        typeof previouslyFocusedElement.focus === "function"
+    ) {
+        previouslyFocusedElement.focus();
+        previouslyFocusedElement = null;
+    }
+}
+
+function trapWelcomeFocus(event) {
+    if (!welcomeScreen || welcomeScreen.hidden || event.key !== "Tab") return;
+
+    const focusable = getWelcomeFocusableElements();
+
+    if (!focusable.length) {
+        event.preventDefault();
+        if (welcomeButton) welcomeButton.focus();
+        return;
+    }
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    const active = document.activeElement;
+    const inside = focusable.includes(active) || active === welcomeScreen;
+
+    if (event.shiftKey && (!inside || active === first)) {
+        event.preventDefault();
+        last.focus();
+    } else if (!event.shiftKey && (!inside || active === last)) {
+        event.preventDefault();
+        first.focus();
+    }
+}
+
 const welcomeDateKey = "rekansLabsWelcomeDate";
 
 const dailyWelcomes = [
@@ -185,8 +239,10 @@ if (welcomeScreen && welcomeTitle && welcomeMessage && welcomeButton) {
         welcomeMessage.textContent = welcome.message;
         welcomeButton.textContent = "Start Exploring";
 
+        previouslyFocusedElement = document.activeElement;
         welcomeScreen.hidden = false;
         document.body.classList.add("welcome-active");
+        welcomeButton.focus();
 
         saveWelcomeDate(today);
     }
@@ -194,17 +250,17 @@ if (welcomeScreen && welcomeTitle && welcomeMessage && welcomeButton) {
 
 
 if (welcomeScreen && welcomeButton) {
-    function closeWelcome() {
-        welcomeScreen.hidden = true;
-        document.body.classList.remove("welcome-active");
-    }
-
     welcomeButton.addEventListener("click", closeWelcome);
 
     document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && !welcomeScreen.hidden) {
+        if (!welcomeScreen || welcomeScreen.hidden) return;
+
+        if (event.key === "Escape") {
             closeWelcome();
+            return;
         }
+
+        trapWelcomeFocus(event);
     });
 }
 
@@ -246,6 +302,9 @@ if (menuToggle && navigation) {
             }
 
             document.body.classList.add("menu-open");
+
+            const firstLink = navigation.querySelector("a");
+            if (firstLink) firstLink.focus();
         } else {
             closeNavigation();
         }
@@ -343,7 +402,7 @@ const navigationLinks = document.querySelectorAll(".navigation a");
 
 /* Includes the new Submit section. */
 const sections = document.querySelectorAll(
-    "#home, #apps, #tools, #submit, #feedback, #about"
+    "#home, #apps, #guides, #tools, #submit, #feedback, #about"
 );
 
 
@@ -521,38 +580,83 @@ window.addEventListener(
 
 
 
-/* REKANS APP CATALOGUE SYSTEM V1 */
+/* REKANS APP CATALOGUE SYSTEM V2 */
 
 (() => {
     const container = document.getElementById("apps-container");
+    const statusText = document.getElementById("apps-status-text");
 
     if (!container) return;
 
     const cataloguePath = "apps/apps.json";
+    const safeSegment = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
 
-    function safeLocalPath(value, extension) {
+    function setStatus(message) {
+        if (statusText) statusText.textContent = message;
+    }
+
+    function cleanString(value, maxLength) {
+        if (typeof value !== "string") return null;
+
+        const trimmed = value.trim();
+
+        if (!trimmed || trimmed.length > maxLength) return null;
+
+        return trimmed;
+    }
+
+    function safeLocalPath(value, extensions) {
         if (typeof value !== "string") return null;
 
         const path = value.trim();
-
         const segments = path.split("/");
 
         if (
             segments.length < 2 ||
             segments[0] !== "apps" ||
-            path.includes("%") ||
             path.includes("\\") ||
             path.includes("?") ||
             path.includes("#") ||
-            segments.slice(1).some(
-                part => !/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(part)
-            ) ||
-            !path.toLowerCase().endsWith(extension)
+            path.includes("%") ||
+            path.includes("..") ||
+            segments.slice(1).some(part => !safeSegment.test(part)) ||
+            !extensions.some(extension => path.toLowerCase().endsWith(extension))
         ) {
             return null;
         }
 
         return path;
+    }
+
+    function safeHttpsUrl(value) {
+        if (typeof value !== "string") return null;
+
+        const raw = value.trim();
+
+        if (!raw || !/^https:\/\//i.test(raw) || /[\s<>"']/.test(raw)) {
+            return null;
+        }
+
+        try {
+            const parsed = new URL(raw);
+
+            if (
+                parsed.protocol !== "https:" ||
+                !parsed.hostname ||
+                parsed.username ||
+                parsed.password
+            ) {
+                return null;
+            }
+
+            return parsed.href;
+        } catch (error) {
+            return null;
+        }
+    }
+
+    function safeResourceUrl(value, extensions) {
+        return safeLocalPath(value, extensions) || safeHttpsUrl(value);
     }
 
     function createTextElement(tag, className, value) {
@@ -565,20 +669,52 @@ window.addEventListener(
         return element;
     }
 
+    function createIconPlaceholder(name) {
+        const placeholder = createTextElement(
+            "span",
+            "app-card-icon app-card-icon-placeholder",
+            name.charAt(0).toUpperCase()
+        );
+
+        placeholder.setAttribute("aria-hidden", "true");
+
+        return placeholder;
+    }
+
+    function createEmptyState(title, message) {
+        const panel = document.createElement("div");
+        panel.className = "empty-state";
+        panel.setAttribute("role", "status");
+
+        const icon = createTextElement("span", "empty-state-icon", "✦");
+        icon.setAttribute("aria-hidden", "true");
+
+        panel.appendChild(icon);
+        panel.appendChild(createTextElement("h3", "", title));
+        panel.appendChild(createTextElement("p", "", message));
+
+        return panel;
+    }
+
     function createAppCard(app) {
-        if (
-            !app ||
-            typeof app.name !== "string" ||
-            typeof app.version !== "string" ||
-            typeof app.description !== "string" ||
-            typeof app.fileSize !== "string"
-        ) {
-            return null;
-        }
+        if (!app || typeof app !== "object") return null;
 
-        const apkPath = safeLocalPath(app.apk, ".apk");
+        const name = cleanString(app.name, 120);
+        const version = cleanString(app.version, 40);
+        const description = cleanString(app.description, 500);
+        const fileSize = cleanString(app.fileSize, 40);
+        const platform = cleanString(app.platform || "Android", 40) || "Android";
 
-        if (!apkPath) return null;
+        if (!name || !version || !description || !fileSize) return null;
+
+        const apkUrl = safeResourceUrl(app.apk, [".apk"]);
+        const detailsUrl = safeResourceUrl(app.details, [".html", ".htm"]);
+        const iconUrl = safeResourceUrl(
+            app.icon,
+            [".png", ".webp", ".jpg", ".jpeg", ".svg"]
+        );
+
+        if (!apkUrl || !detailsUrl) return null;
 
         const card = document.createElement("article");
         card.className = "catalog-card app-catalog-card";
@@ -586,94 +722,60 @@ window.addEventListener(
         const header = document.createElement("div");
         header.className = "app-card-header";
 
-        const iconPath = safeLocalPath(app.icon, ".png");
-
-        if (iconPath) {
+        if (iconUrl) {
             const icon = document.createElement("img");
-
             icon.className = "app-card-icon";
-            icon.src = iconPath;
-            icon.alt = "";
+            icon.src = iconUrl;
+            icon.alt = name + " icon";
             icon.loading = "lazy";
             icon.width = 72;
             icon.height = 72;
-
+            icon.addEventListener("error", () => {
+                icon.replaceWith(createIconPlaceholder(name));
+            }, { once: true });
             header.appendChild(icon);
         } else {
-            const placeholder = createTextElement(
-                "span",
-                "app-card-icon app-card-icon-placeholder",
-                app.name.trim().charAt(0).toUpperCase()
-            );
-
-            placeholder.setAttribute("aria-hidden", "true");
-            header.appendChild(placeholder);
+            header.appendChild(createIconPlaceholder(name));
         }
 
         const heading = document.createElement("div");
         heading.className = "app-card-heading";
-
+        heading.appendChild(createTextElement("h3", "", name));
         heading.appendChild(
-            createTextElement("h3", "", app.name.trim())
-        );
-
-        heading.appendChild(
-            createTextElement(
-                "p",
-                "app-card-version",
-                "Version " + app.version.trim()
-            )
+            createTextElement("p", "app-card-version", "Version " + version)
         );
 
         header.appendChild(heading);
         card.appendChild(header);
 
         card.appendChild(
-            createTextElement(
-                "p",
-                "app-card-description",
-                app.description.trim()
-            )
+            createTextElement("p", "app-card-description", description)
+        );
+        card.appendChild(
+            createTextElement("p", "app-card-metadata", platform + " · " + fileSize)
         );
 
-        const metadata = document.createElement("p");
-        metadata.className = "app-card-metadata";
+        const actions = document.createElement("div");
+        actions.className = "app-card-actions";
 
-        const platform = typeof app.platform === "string"
-            ? app.platform.trim()
-            : "Android";
-
-        metadata.textContent =
-            platform + " · " + app.fileSize.trim();
-
-        card.appendChild(metadata);
-
-        const detailsPath = safeLocalPath(app.details, ".html");
-
-        if (detailsPath) {
-            const details = document.createElement("a");
-            details.className = "app-download-button app-details-button";
-            details.href = detailsPath;
-            details.textContent = "View details";
-            details.setAttribute(
-                "aria-label",
-                "View details for " + app.name.trim()
-            );
-            card.appendChild(details);
-        }
+        const details = document.createElement("a");
+        details.className = "app-download-button app-details-button";
+        details.href = detailsUrl;
+        details.textContent = "View details";
+        details.setAttribute("aria-label", "View details for " + name);
+        details.rel = "noopener noreferrer";
+        actions.appendChild(details);
 
         const download = document.createElement("a");
-
         download.className = "app-download-button";
-        download.href = apkPath;
+        download.href = apkUrl;
         download.download = "";
         download.textContent = "Download APK";
-        download.setAttribute(
-            "aria-label",
-            "Download " + app.name.trim() + " APK"
-        );
+        download.setAttribute("aria-label", "Download " + name + " APK");
+        download.rel = "noopener noreferrer";
+        actions.appendChild(download);
 
-        card.appendChild(download);
+        card.appendChild(actions);
 
         return card;
     }
@@ -681,6 +783,8 @@ window.addEventListener(
     async function loadApps() {
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 15000);
+
+        setStatus("Loading apps...");
 
         try {
             const response = await fetch(cataloguePath, {
@@ -705,11 +809,15 @@ window.addEventListener(
             container.replaceChildren(...cards);
 
             if (cards.length === 0) {
-                const empty = document.createElement("p");
-                empty.className = "app-catalog-empty";
-                empty.textContent = "No apps are available right now. Check back later.";
-                empty.setAttribute("role", "status");
-                container.appendChild(empty);
+                container.appendChild(createEmptyState(
+                    "No apps available yet",
+                    "New creations will appear here when they are published."
+                ));
+                setStatus("No apps available");
+            } else {
+                setStatus(
+                    cards.length + (cards.length === 1 ? " app available" : " apps available")
+                );
             }
 
             if (typeof filterCatalog === "function") {
@@ -719,14 +827,26 @@ window.addEventListener(
         } catch (error) {
             console.error("rEKANS Labs app catalogue:", error);
 
-            const status = createTextElement(
-                "p",
-                "app-catalog-error",
-                "App listings could not be loaded. Please try again later."
+            const panel = createEmptyState(
+                "App listings unavailable",
+                "We could not load apps/apps.json. Check your connection and try again."
             );
 
-            status.setAttribute("role", "status");
-            container.appendChild(status);
+            panel.setAttribute("role", "alert");
+
+            const retry = document.createElement("button");
+            retry.type = "button";
+            retry.className = "hero-button";
+            retry.textContent = "Try again";
+            retry.addEventListener("click", () => {
+                panel.replaceChildren();
+                loadApps();
+            });
+
+            panel.appendChild(retry);
+            container.replaceChildren(panel);
+            setStatus("Could not load apps");
+
         } finally {
             clearTimeout(timeoutId);
         }

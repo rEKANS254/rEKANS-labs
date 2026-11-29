@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rEKANS254.github.io/rEKANS-labs/sitemap.xml
+Sitemap: https://rekans254.github.io/rEKANS-labs/sitemap.xml

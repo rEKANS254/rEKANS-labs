@@ -1,6 +1,23 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://rEKANS254.github.io/rEKANS-labs/</loc><lastmod>2026-11-12</lastmod></url>
-  <url><loc>https://rEKANS254.github.io/rEKANS-labs/privacy.html</loc><lastmod>2026-11-12</lastmod></url>
-  <url><loc>https://rEKANS254.github.io/rEKANS-labs/terms.html</loc><lastmod>2026-11-12</lastmod></url>
-<url><loc>https://rEKANS254.github.io/rEKANS-labs/guides/password-security-android.html</loc><lastmod>2026-11-17</lastmod></url></urlset>
+  <url>
+    <loc>https://rekans254.github.io/rEKANS-labs/</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://rekans254.github.io/rEKANS-labs/privacy.html</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://rekans254.github.io/rEKANS-labs/terms.html</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://rekans254.github.io/rEKANS-labs/apps/password-generator.html</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://rekans254.github.io/rEKANS-labs/guides/password-security-android.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+</urlset>

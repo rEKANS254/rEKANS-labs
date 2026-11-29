@@ -20,8 +20,8 @@
     <meta property="og:site_name" content="rEKANS Labs">
     <meta property="og:title" content="rEKANS Labs | Apps & Useful Tools">
     <meta property="og:description" content="Explore apps and useful tools from rEKANS Labs.">
-    <meta property="og:url" content="https://rEKANS254.github.io/rEKANS-labs/">
-    <meta property="og:image" content="https://rEKANS254.github.io/rEKANS-labs/assets/optimized/social-preview.png">
+    <meta property="og:url" content="https://rekans254.github.io/rEKANS-labs/">
+    <meta property="og:image" content="https://rekans254.github.io/rEKANS-labs/assets/optimized/social-preview.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="rEKANS Labs social preview">
@@ -30,15 +30,16 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="rEKANS Labs | Apps & Useful Tools">
     <meta name="twitter:description" content="Explore apps and useful tools from rEKANS Labs.">
-    <meta name="twitter:image" content="https://rEKANS254.github.io/rEKANS-labs/assets/optimized/social-preview.png">
+    <meta name="twitter:image" content="https://rekans254.github.io/rEKANS-labs/assets/optimized/social-preview.png">
 
     <link rel="manifest" href="manifest.json">
-    <link rel="stylesheet" href="style.css?v=20">
-    <script src="script.js?v=12" defer></script>
-<link rel="canonical" href="https://rEKANS254.github.io/rEKANS-labs/">
+    <link rel="stylesheet" href="style.css?v=21">
+    <script src="script.js?v=13" defer></script>
+<link rel="canonical" href="https://rekans254.github.io/rEKANS-labs/">
 </head>
 
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <!-- VISITOR WELCOME SCREEN -->
     <div id="welcome-screen" class="welcome-overlay" hidden>
@@ -51,7 +52,7 @@
                 class="welcome-logo"
             >
 
-            <h2 id="welcome-title">Welcome to rEKANS Labs!</h2>
+            <p class="welcome-title" id="welcome-title">Welcome to rEKANS Labs!</p>
 
             <p id="welcome-message">
                 Explore digital products and creations.
@@ -99,9 +100,10 @@
         </div>
     </header>
 
-    <nav class="navigation" id="site-navigation">
+    <nav class="navigation" id="site-navigation" aria-label="Main navigation">
                 <a href="#home">Home</a>
                 <a href="#apps">My Creations</a>
+                <a href="#guides">Guides</a>
                 <a href="#tools">Community</a>
                 <a href="#submit">Submit</a>
                 <a href="#feedback">Feedback</a>
@@ -109,7 +111,7 @@
             </nav>
 
     <!-- MAIN CONTENT -->
-    <main>
+    <main id="main-content" tabindex="-1">
 
         <!-- HOME SECTION -->
         <section id="home" class="hero">
@@ -163,7 +165,7 @@
 
                 <!-- NO RESULTS MESSAGE -->
                 <div id="no-results" class="no-results" hidden>
-                    <h3>No results found</h3>
+                    <h2>No results found</h2>
 
                     <p>
                         We couldn't find that product. You can contact
@@ -225,9 +227,9 @@
                 <h3>Our creations</h3>
             </div>
 
-            <span class="library-status">
-                <span></span>
-                Collection in preparation
+            <span id="apps-status" class="library-status" role="status" aria-live="polite">
+                <span aria-hidden="true"></span>
+                <span id="apps-status-text">Loading apps...</span>
             </span>
         </div>
 
@@ -444,6 +446,35 @@
             </div>
         </section>
 
+        <!-- LEARNING GUIDES -->
+        <section id="guides" class="section guide-promotion">
+            <div class="container">
+                <p class="creations-eyebrow">LEARN WITH rEKANS LABS</p>
+
+                <h2>Practical Technology Guides</h2>
+
+                <p>
+                    Read useful guides about Android applications, digital
+                    safety and everyday technology.
+                </p>
+
+                <article class="guide-card">
+                    <h3>How to Create and Store Strong Passwords on Android</h3>
+
+                    <p>
+                        Learn about unique passwords, passphrases, password
+                        managers, two-factor authentication and phishing
+                        protection.
+                    </p>
+
+                    <a href="guides/password-security-android.html"
+                       class="hero-button">
+                        Read the password security guide
+                    </a>
+                </article>
+            </div>
+        </section>
+
     </main>
 
     <!-- FOOTER -->
@@ -463,27 +494,16 @@
                     Contact Us
                 </a>
             </p>
-      <p class="footer-legal-links">
-        <a href="privacy.html">Privacy Policy</a>
-        <span aria-hidden="true">·</span>
-        <a href="terms.html">Terms of Use</a>
-      </p>
-
+            <p class="footer-legal-links">
+                <a href="privacy.html">Privacy Policy</a>
+                <span aria-hidden="true">·</span>
+                <a href="terms.html">Terms of Use</a>
+                <span aria-hidden="true">·</span>
+                <a href="guides/password-security-android.html">Security Guide</a>
+            </p>
 
         </div>
     </footer>
-
-
-<section id="learning-guides" class="guide-promotion" style="max-width:900px;margin:36px auto;padding:24px;background:#141414;border:1px solid #303030;border-radius:14px;">
-    <p style="color:#87ceeb;font-weight:700;">LEARN WITH rEKANS LABS</p>
-    <h2>Practical Technology Guides</h2>
-    <p>Read useful guides about Android applications, digital safety and everyday technology.</p>
-    <article>
-        <h3>How to Create and Store Strong Passwords on Android</h3>
-        <p>Learn about unique passwords, passphrases, password managers, multi-factor authentication and phishing protection.</p>
-        <a href="guides/password-security-android.html">Read the password security guide</a>
-    </article>
-</section>
 
 </body>
 </html>
