@@ -1799,21 +1799,177 @@ body {
 
 /* REKANS APP CATALOGUE SYSTEM V1 */
 
-#apps-container {
-    display: grid;
-    grid-template-columns: repeat(
-        auto-fit,
-        minmax(min(100%, 270px), 1fr)
-    );
+.app-browser {
+    position: relative;
+    min-width: 0;
+    margin-top: 30px;
+}
+
+.app-browser-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.app-categories {
+    display: flex;
+    gap: 8px;
+    min-width: 0;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.app-categories::-webkit-scrollbar {
+    display: none;
+}
+
+.app-category-button {
+    flex: 0 0 auto;
+    padding: 9px 15px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        border-color 0.2s ease,
+        color 0.2s ease,
+        background 0.2s ease;
+}
+
+.app-category-button:hover {
+    border-color: var(--sky-blue);
+    color: var(--white);
+}
+
+.app-category-button[aria-pressed="true"] {
+    border-color: var(--red);
+    background: var(--red);
+    color: #fff;
+}
+
+.app-category-button:focus-visible,
+.app-scroll-button:focus-visible {
+    outline: 2px solid var(--sky-blue);
+    outline-offset: 2px;
+}
+
+.app-browser-controls {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 8px;
+}
+
+.app-scroll-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--white);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+        border-color 0.2s ease,
+        color 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.app-scroll-button:hover:not(:disabled) {
+    border-color: var(--sky-blue);
+    color: var(--sky-blue);
+}
+
+.app-scroll-button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+#apps-container.app-carousel {
+    display: flex;
     gap: 20px;
-    align-items: stretch;
+    margin-top: 0;
+    padding: 4px 2px 18px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+#apps-container.app-carousel::-webkit-scrollbar {
+    display: none;
+}
+
+#apps-container.app-carousel:focus-visible {
+    outline: 2px solid var(--sky-blue);
+    outline-offset: 4px;
 }
 
 .app-catalog-card {
     display: flex;
+    flex: 0 0 clamp(240px, 24vw, 310px);
     flex-direction: column;
     gap: 14px;
     min-width: 0;
+    margin-bottom: 0;
+    scroll-snap-align: start;
+}
+
+.app-carousel-state {
+    flex: 0 0 100%;
+}
+
+@media (max-width: 600px) {
+    .app-browser-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .app-catalog-card {
+        flex-basis: min(84vw, 300px);
+    }
+
+    .app-scroll-button {
+        width: 34px;
+        height: 34px;
+    }
+}
+
+@media (min-width: 601px) and (max-width: 1024px) {
+    .app-catalog-card {
+        flex-basis: min(43vw, 300px);
+    }
+}
+
+@media (min-width: 1200px) {
+    .app-catalog-card {
+        flex-basis: clamp(230px, 20vw, 300px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #apps-container.app-carousel {
+        scroll-behavior: auto;
+    }
+
+    .app-category-button,
+    .app-scroll-button {
+        transition: none;
+    }
 }
 
 .app-card-header {
