@@ -9,6 +9,16 @@
       "icon": "apps/icons/password-generator.png",
       "apk": "apps/downloads/password-generator-v1.1.1.apk",
       "details": "apps/password-generator.html"
+    },
+    {
+      "name": "PK Music Player",
+      "version": "2.0.1",
+      "description": "Play local music with playlists, queue controls, album artwork, search, equalizer, sleep timer and user-confirmed app updates.",
+      "platform": "Android",
+      "fileSize": "3.8 MB",
+      "icon": "apps/icons/pk-music-player.png",
+      "apk": "apps/downloads/pk-music-player-v2.0.1.apk",
+      "details": "apps/pk-music-player.html"
     }
   ]
 }

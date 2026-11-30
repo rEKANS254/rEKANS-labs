@@ -46,7 +46,7 @@ guides, and accepts product suggestions and feedback by email.
 
 ## 4. Application listings
 
-`apps/apps.json` currently contains **one** application:
+`apps/apps.json` currently contains **two** applications:
 
 - **Name:** Password Generator
 - **Version:** 1.1.1
@@ -56,14 +56,22 @@ guides, and accepts product suggestions and feedback by email.
 - **Icon:** `apps/icons/password-generator.png`
 - **Details page:** `apps/password-generator.html`
 
+- **Name:** PK Music Player
+- **Version:** 2.0.1
+- **Platform:** Android
+- **APK size:** 3.8 MB
+- **APK:** `apps/downloads/pk-music-player-v2.0.1.apk`
+- **Icon:** `apps/icons/pk-music-player.png`
+- **Details page:** `apps/pk-music-player.html`
+
 The homepage does not hardcode application details. `script.js` fetches
 `apps/apps.json`, validates each entry, and creates cards with safe DOM methods.
 Invalid or unsafe links are rejected. An empty state is shown when there are no
 valid apps, and an error panel with a retry button is shown if the catalogue
 cannot be loaded.
 
-The details page publishes a SHA-256 checksum for the APK. Visitors are advised
-to verify it before installing.
+The details pages publish SHA-256 checksums for the APKs. Visitors are advised
+to verify them before installing.
 
 ## 5. Available guides
 
