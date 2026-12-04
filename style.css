@@ -1597,21 +1597,15 @@ body {
 .hero .hero-marquee-track {
     display: flex;
     width: max-content;
-    animation: rekansHeroTicker 20s linear infinite;
+    animation: rekansHeroTicker 10s linear infinite;
     will-change: transform;
-}
-
-/* Autoplay motion >5s: let the user pause it by hovering or focusing. */
-.hero:hover .hero-marquee-track,
-.hero:focus-within .hero-marquee-track {
-    animation-play-state: paused;
 }
 
 .hero .hero-marquee-group {
     display: flex;
     flex: 0 0 auto;
     align-items: center;
-    gap: 0.12em;
+    gap: 0.3em;
     padding-right: 3rem;
     white-space: nowrap;
 }
@@ -1640,29 +1634,14 @@ body {
     }
 }
 
-/* Reduced-motion: show one static, wrapping headline instead of scrolling. */
+/* Keep the Explore ticker moving even with Android "Remove animations" ON.
+   Overrides the global reduced-motion reset above. */
 @media (prefers-reduced-motion: reduce) {
-    .hero .hero-headline {
-        overflow: visible;
-        white-space: normal;
-    }
-
     .hero .hero-marquee-track {
-        display: block;
-        width: auto;
-        animation: none !important;
-        transform: none !important;
-        will-change: auto;
-    }
-
-    .hero .hero-marquee-group {
-        display: block;
-        padding-right: 0;
-        white-space: normal;
-    }
-
-    .hero .hero-marquee-group + .hero-marquee-group {
-        display: none;
+        animation: rekansHeroTicker 10s linear infinite !important;
+        animation-duration: 10s !important;
+        animation-iteration-count: infinite !important;
+        animation-play-state: running !important;
     }
 }
 
