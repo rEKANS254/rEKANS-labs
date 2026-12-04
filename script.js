@@ -14,6 +14,148 @@ if (currentYear) {
 }
 
 
+/* SITE ROOT, THEME PREFERENCE, PWA INSTALL AND SERVICE WORKER */
+
+const scriptElement = document.querySelector('script[src*="script.js"]');
+
+const siteRootUrl = scriptElement
+    ? new URL(".", scriptElement.src)
+    : new URL("./", window.location.href);
+
+const themeStorageKey = "rekans-theme";
+
+function getCurrentTheme() {
+    return document.documentElement.dataset.theme === "light"
+        ? "light"
+        : "dark";
+}
+
+function updateThemeControls(theme) {
+    const nextTheme = theme === "light" ? "dark" : "light";
+
+    document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
+        button.setAttribute("aria-label", "Switch to " + nextTheme + " theme");
+        button.setAttribute("title", "Switch to " + nextTheme + " theme");
+        button.setAttribute(
+            "aria-pressed",
+            theme === "light" ? "true" : "false"
+        );
+    });
+
+    document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+        meta.setAttribute("content", theme === "light" ? "#F7F4EF" : "#080808");
+    });
+}
+
+function applyTheme(theme, persist) {
+    const safeTheme = theme === "light" ? "light" : "dark";
+
+    document.documentElement.dataset.theme = safeTheme;
+    updateThemeControls(safeTheme);
+
+    if (!persist) return;
+
+    try {
+        localStorage.setItem(themeStorageKey, safeTheme);
+    } catch (error) {
+        // The theme still applies for this page view.
+    }
+}
+
+let savedTheme = null;
+
+try {
+    savedTheme = localStorage.getItem(themeStorageKey);
+} catch (error) {
+    // Storage can be unavailable in private browsing modes.
+}
+
+if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.dataset.theme = savedTheme;
+}
+
+updateThemeControls(getCurrentTheme());
+
+document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
+    button.addEventListener("click", () => {
+        applyTheme(getCurrentTheme() === "light" ? "dark" : "light", true);
+    });
+});
+
+/* PWA INSTALL PROMPT */
+
+const installButtons = document.querySelectorAll("[data-install-app]");
+
+let deferredInstallPrompt = null;
+
+function setInstallButtonsVisible(visible) {
+    installButtons.forEach((button) => {
+        button.hidden = !visible;
+    });
+}
+
+if (
+    window.matchMedia &&
+    window.matchMedia("(display-mode: standalone)").matches
+) {
+    setInstallButtonsVisible(false);
+}
+
+window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    setInstallButtonsVisible(true);
+});
+
+installButtons.forEach((button) => {
+    button.addEventListener("click", async () => {
+        if (!deferredInstallPrompt) {
+            window.location.href = new URL(
+                "faq.html#install",
+                siteRootUrl
+            ).href;
+            return;
+        }
+
+        deferredInstallPrompt.prompt();
+
+        try {
+            await deferredInstallPrompt.userChoice;
+        } catch (error) {
+            // The browser may dismiss the prompt without a choice.
+        }
+
+        deferredInstallPrompt = null;
+        setInstallButtonsVisible(false);
+    });
+});
+
+window.addEventListener("appinstalled", () => {
+    deferredInstallPrompt = null;
+    setInstallButtonsVisible(false);
+});
+
+/* SERVICE WORKER FOR OFFLINE SUPPORT */
+
+const serviceWorkerSupported =
+    "serviceWorker" in navigator &&
+    (window.location.protocol === "https:" ||
+        window.location.hostname === "localhost" ||
+        window.location.hostname === "127.0.0.1");
+
+if (serviceWorkerSupported) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker
+            .register(new URL("sw.js", siteRootUrl), {
+                scope: siteRootUrl.pathname
+            })
+            .catch((error) => {
+                console.warn("rEKANS Labs service worker:", error);
+            });
+    });
+}
+
+
 /* DAILY ROTATING VISITOR WELCOME SCREEN */
 
 const welcomeScreen = document.getElementById("welcome-screen");
@@ -337,6 +479,47 @@ const searchStatus = document.getElementById("search-status");
 const noResults = document.getElementById("no-results");
 
 
+function updateFilterSummary(totalMatches) {
+    const summary = document.getElementById("filter-summary");
+    const summaryText = document.getElementById("filter-summary-text");
+
+    if (!summary || !summaryText || !searchInput) return;
+
+    const filterInfo = typeof window.getAppFilters === "function"
+        ? window.getAppFilters()
+        : null;
+
+    const rawQuery = searchInput.value.trim();
+    const categoryLabel = filterInfo ? filterInfo.categoryLabel : "All Apps";
+    const hasCategory = categoryLabel && categoryLabel !== "All Apps";
+    const hasFilters = rawQuery !== "" || hasCategory;
+
+    summary.hidden = !hasFilters;
+
+    if (!hasFilters) {
+        summaryText.textContent = "";
+        return;
+    }
+
+    const parts = [];
+
+    if (rawQuery) {
+        parts.push("Search: “" + rawQuery + "”");
+    }
+
+    if (hasCategory) {
+        parts.push("Category: " + categoryLabel);
+    }
+
+    summaryText.textContent =
+        parts.join(" · ") +
+        " — " +
+        totalMatches +
+        " result" +
+        (totalMatches === 1 ? "" : "s");
+}
+
+
 function filterCatalog() {
     if (!searchInput || !searchStatus || !noResults) return;
 
@@ -361,6 +544,8 @@ function filterCatalog() {
     });
 
     const totalMatches = appMatches + toolMatches;
+
+    updateFilterSummary(totalMatches);
 
     if (query === "") {
         searchStatus.textContent = "";
@@ -399,13 +584,30 @@ if (clearButton && searchInput) {
 }
 
 
+const clearFiltersButton = document.getElementById("clear-filters");
+
+if (clearFiltersButton && searchInput) {
+    clearFiltersButton.addEventListener("click", () => {
+        searchInput.value = "";
+
+        if (typeof window.resetAppFilters === "function") {
+            window.resetAppFilters();
+        }
+
+        filterCatalog();
+
+        searchInput.focus();
+    });
+}
+
+
 /* ACTIVE NAVIGATION SECTION */
 
 const navigationLinks = document.querySelectorAll(".navigation a");
 
 /* Includes the new Submit section. */
 const sections = document.querySelectorAll(
-    "#home, #apps, #guides, #tools, #submit, #feedback, #about"
+    "#home, #apps, #guides, #tools, #submit, #feedback, #faq, #about"
 );
 
 
@@ -603,9 +805,53 @@ window.addEventListener(
     const state = {
         category: "all",
         query: "",
+        visible: 0,
         entries: [],
         categories: [{ id: "all", label: "All Apps", match: () => true }]
     };
+
+    const initialParams = new URLSearchParams(window.location.search);
+    const initialQuery = (initialParams.get("q") || "").trim();
+    const initialCategory = (initialParams.get("category") || "all").trim();
+
+    state.category = initialCategory || "all";
+    state.query = initialQuery;
+
+    if (searchInput && initialQuery) {
+        searchInput.value = initialQuery;
+    }
+
+    function syncCatalogUrl() {
+        if (
+            !window.history ||
+            typeof window.history.replaceState !== "function"
+        ) {
+            return;
+        }
+
+        const url = new URL(window.location.href);
+        const visibleQuery = searchInput
+            ? searchInput.value.trim()
+            : state.query;
+
+        if (visibleQuery) {
+            url.searchParams.set("q", visibleQuery);
+        } else {
+            url.searchParams.delete("q");
+        }
+
+        if (state.category && state.category !== "all") {
+            url.searchParams.set("category", state.category);
+        } else {
+            url.searchParams.delete("category");
+        }
+
+        window.history.replaceState(
+            null,
+            "",
+            url.pathname + url.search + url.hash
+        );
+    }
 
     function setStatus(message) {
         if (statusText) statusText.textContent = message;
@@ -740,6 +986,8 @@ window.addEventListener(
             fileSize,
             platform,
             category,
+            /* "plain" = icon artwork already has a transparent background. */
+            iconStyle: app.iconStyle === "plain" ? "plain" : "tile",
             apkUrl,
             detailsUrl,
             iconUrl
@@ -755,7 +1003,9 @@ window.addEventListener(
 
         if (info.iconUrl) {
             const icon = document.createElement("img");
-            icon.className = "app-card-icon";
+            icon.className = info.iconStyle === "plain"
+                ? "app-card-icon app-card-icon--plain"
+                : "app-card-icon";
             icon.src = info.iconUrl;
             icon.alt = info.name + " icon";
             icon.loading = "lazy";
@@ -934,6 +1184,8 @@ window.addEventListener(
             if (!card.hidden) visible++;
         });
 
+        state.visible = visible;
+        syncCatalogUrl();
         updateControls();
         return visible;
     }
@@ -973,6 +1225,50 @@ window.addEventListener(
     }
 
     window.filterAppCards = updateVisibility;
+
+    window.getAppFilters = () => {
+        const activeCategory = state.categories.find(
+            (category) => category.id === state.category
+        ) || state.categories[0];
+
+        return {
+            query: state.query,
+            categoryId: state.category,
+            categoryLabel: activeCategory ? activeCategory.label : "All Apps",
+            visible: state.visible
+        };
+    };
+
+    window.resetAppFilters = () => {
+        state.category = "all";
+        renderCategories();
+        updateVisibility(searchInput ? searchInput.value : "");
+    };
+
+    function applyFiltersFromUrl() {
+        const params = new URLSearchParams(window.location.search);
+        const nextQuery = (params.get("q") || "").trim();
+        let nextCategory = (params.get("category") || "all").trim() || "all";
+
+        if (
+            !state.categories.some(
+                (category) => category.id === nextCategory
+            )
+        ) {
+            nextCategory = "all";
+        }
+
+        state.category = nextCategory;
+
+        if (searchInput) {
+            searchInput.value = nextQuery;
+        }
+
+        renderCategories();
+        filterCatalog();
+    }
+
+    window.addEventListener("popstate", applyFiltersFromUrl);
 
     async function loadApps() {
         const controller = new AbortController();

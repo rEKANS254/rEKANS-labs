@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="You are offline. Reconnect to load rEKANS Labs pages, or open pages you have already visited.">
+    <meta name="theme-color" content="#080808">
+    <meta name="color-scheme" content="dark light">
+    <meta name="robots" content="noindex">
+    <title>You Are Offline | rEKANS Labs</title>
+    <link rel="icon" href="assets/icons/favicon-32x32.png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css?v=23">
+    <script src="script.js?v=15" defer></script>
+    <script>
+    (function () {
+        try {
+            var savedTheme = localStorage.getItem("rekans-theme");
+            if (savedTheme === "light" || savedTheme === "dark") {
+                document.documentElement.setAttribute("data-theme", savedTheme);
+            }
+        } catch (error) {}
+    })();
+    </script>
+</head>
+<body class="legal-page">
+    <a class="skip-link" href="#offline-content">Skip to content</a>
+
+    <header class="legal-header">
+        <a class="legal-brand" href="index.html">rEKANS <span>Labs</span></a>
+        <nav class="legal-navigation" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="faq.html">FAQ</a>
+            <a href="changelog.html">Release Notes</a>
+            <button
+                class="theme-toggle legal-theme-toggle"
+                type="button"
+                data-theme-toggle
+                aria-label="Switch to light theme"
+                aria-pressed="false"
+                title="Switch to light theme"
+            >
+                <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+                </svg>
+                <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round"
+                     aria-hidden="true" focusable="false">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+        </nav>
+    </header>
+
+    <main class="offline-page" id="offline-content" tabindex="-1">
+        <p class="page-eyebrow">Connection unavailable</p>
+        <h1>You’re offline</h1>
+        <p>
+            This page could not be loaded because your device is not connected
+            to the internet. Pages you have already visited may still open from
+            the saved copy on this device.
+        </p>
+
+        <p class="offline-status">Waiting for a connection</p>
+
+        <div class="page-actions">
+            <button type="button" class="hero-button" id="retry-offline">
+                Try again
+            </button>
+            <a class="header-button" href="index.html">Go to homepage</a>
+        </div>
+
+        <div class="error-links">
+            <a class="error-link" href="index.html#apps">
+                <strong>App catalogue</strong>
+                <span>Saved app listings and download links</span>
+            </a>
+            <a class="error-link" href="faq.html">
+                <strong>FAQ &amp; support</strong>
+                <span>Installation and safety answers</span>
+            </a>
+            <a class="error-link" href="changelog.html">
+                <strong>Release notes</strong>
+                <span>What changed in each app version</span>
+            </a>
+        </div>
+    </main>
+
+    <footer class="legal-footer">
+        <p>&copy; <span id="current-year"></span> rEKANS Labs. All rights reserved.</p>
+        <p class="footer-legal-links">
+            <a href="privacy.html">Privacy Policy</a>
+            <span aria-hidden="true">·</span>
+            <a href="terms.html">Terms of Use</a>
+        </p>
+    </footer>
+
+    <script>
+    (function () {
+        var retry = document.getElementById("retry-offline");
+
+        function refreshStatus() {
+            var status = document.querySelector(".offline-status");
+            if (!status) return;
+            status.textContent = navigator.onLine
+                ? "Connection restored — try again"
+                : "Waiting for a connection";
+        }
+
+        if (retry) {
+            retry.addEventListener("click", function () {
+                window.location.reload();
+            });
+        }
+
+        window.addEventListener("online", refreshStatus);
+        window.addEventListener("offline", refreshStatus);
+        refreshStatus();
+    })();
+    </script>
+</body>
+</html>

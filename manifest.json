@@ -1,13 +1,18 @@
 {
+  "id": "/rEKANS-labs/",
   "name": "rEKANS Labs",
   "short_name": "rEKANS Labs",
   "description": "Discover apps and useful tools from rEKANS Labs.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "background_color": "#0A0C10",
   "theme_color": "#080808",
   "orientation": "portrait",
+  "categories": ["utilities", "productivity", "entertainment"],
+  "lang": "en",
+  "dir": "ltr",
   "icons": [
     {
       "src": "assets/icons/favicon-16x16.png",
@@ -20,11 +25,54 @@
       "type": "image/png"
     },
     {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
       "src": "assets/icons/apple-touch-icon.png",
       "sizes": "180x180",
       "type": "image/png"
     }
   ],
-  "lang": "en",
-  "dir": "ltr"
+  "shortcuts": [
+    {
+      "name": "Browse apps",
+      "short_name": "Apps",
+      "description": "Open the rEKANS Labs app catalogue",
+      "url": "./index.html#apps",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Release notes",
+      "short_name": "Releases",
+      "description": "Read the latest rEKANS Labs release notes",
+      "url": "./changelog.html"
+    },
+    {
+      "name": "FAQ and support",
+      "short_name": "Support",
+      "description": "Get help with downloads and installation",
+      "url": "./faq.html"
+    }
+  ]
 }

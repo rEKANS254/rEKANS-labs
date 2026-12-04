@@ -6,213 +6,356 @@
 
     <title>PK Music Player | rEKANS Labs</title>
     <meta name="description" content="PK Music Player v2.0.1 for Android: local music playback, playlists, album artwork, equalizer, sleep timer and a verified APK download.">
+    <meta name="author" content="rEKANS">
     <meta name="theme-color" content="#080808">
+    <meta name="color-scheme" content="dark light">
     <link rel="canonical" href="https://rekans254.github.io/rEKANS-labs/apps/pk-music-player.html">
     <link rel="manifest" href="../manifest.json">
     <link rel="icon" href="../assets/icons/favicon-32x32.png">
-    <link rel="stylesheet" href="../style.css?v=22">
+    <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+    <link rel="stylesheet" href="../style.css?v=23">
+    <script src="../script.js?v=15" defer></script>
 
-    <style>
-        .pg-page {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 36px 20px 64px;
-            color: #f5f5f5;
+    <script>
+    (function () {
+        try {
+            var savedTheme = localStorage.getItem("rekans-theme");
+            if (savedTheme === "light" || savedTheme === "dark") {
+                document.documentElement.setAttribute("data-theme", savedTheme);
+            }
+        } catch (error) {}
+    })();
+    </script>
+
+    <!-- OPEN GRAPH -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="rEKANS Labs">
+    <meta property="og:title" content="PK Music Player | rEKANS Labs">
+    <meta property="og:description" content="Play local music on Android with playlists, album artwork, an equalizer and a sleep timer.">
+    <meta property="og:url" content="https://rekans254.github.io/rEKANS-labs/apps/pk-music-player.html">
+    <meta property="og:image" content="https://rekans254.github.io/rEKANS-labs/assets/og/pk-music-player.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="PK Music Player by rEKANS Labs">
+
+    <!-- X CARD -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PK Music Player | rEKANS Labs">
+    <meta name="twitter:description" content="Play local music on Android with playlists, album artwork, an equalizer and a sleep timer.">
+    <meta name="twitter:image" content="https://rekans254.github.io/rEKANS-labs/assets/og/pk-music-player.png">
+    <meta name="twitter:image:alt" content="PK Music Player by rEKANS Labs">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "PK Music Player",
+          "description": "Play local music with playlists, queue controls, album artwork, search, equalizer, sleep timer and user-confirmed app updates.",
+          "applicationCategory": "MultimediaApplication",
+          "operatingSystem": "Android 6.0+",
+          "softwareVersion": "2.0.1",
+          "fileSize": "3.8 MB",
+          "downloadUrl": "https://rekans254.github.io/rEKANS-labs/apps/downloads/pk-music-player-v2.0.1.apk",
+          "installUrl": "https://rekans254.github.io/rEKANS-labs/apps/pk-music-player.html",
+          "image": "https://rekans254.github.io/rEKANS-labs/assets/og/pk-music-player.png",
+          "inLanguage": "en",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "rEKANS Labs",
+            "url": "https://rekans254.github.io/rEKANS-labs/"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "rEKANS Labs",
+              "item": "https://rekans254.github.io/rEKANS-labs/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Apps",
+              "item": "https://rekans254.github.io/rEKANS-labs/#apps"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "PK Music Player",
+              "item": "https://rekans254.github.io/rEKANS-labs/apps/pk-music-player.html"
+            }
+          ]
         }
-        .pg-breadcrumb { margin-bottom: 26px; color: #aaa; }
-        .pg-page a { color: #87ceeb; }
-        .pg-hero {
-            display: flex;
-            align-items: center;
-            gap: 22px;
-            flex-wrap: wrap;
-            margin-bottom: 28px;
-        }
-        .pg-icon {
-            width: 112px;
-            height: 112px;
-            object-fit: contain;
-            border-radius: 22px;
-        }
-        .pg-hero h1 { margin: 0 0 8px; }
-        .pg-muted { color: #b8b8b8; }
-        .pg-section {
-            margin-top: 24px;
-            padding: 22px;
-            background: #141414;
-            border: 1px solid #303030;
-            border-radius: 14px;
-        }
-        .pg-section h2 { margin-top: 0; }
-        .pg-features { padding-left: 22px; line-height: 1.9; }
-        .pg-download {
-            display: inline-block;
-            margin-top: 12px;
-            padding: 13px 22px;
-            border-radius: 8px;
-            background: #d71920;
-            color: white !important;
-            text-decoration: none;
-            font-weight: 700;
-        }
-        .pg-checksum {
-            display: block;
-            overflow-wrap: anywhere;
-            padding: 12px;
-            margin-top: 10px;
-            background: #080808;
-            border-radius: 8px;
-            color: #87ceeb;
-            font-size: 13px;
-        }
-        .pg-page code { overflow-wrap: anywhere; }
-        .pg-footer { margin-top: 30px; }
-        @media (max-width: 480px) {
-            .pg-page { padding: 24px 14px 45px; }
-            .pg-icon { width: 88px; height: 88px; }
-            .pg-section { padding: 17px; }
-        }
-    </style>
+      ]
+    }
+    </script>
 </head>
 
-<body>
-<a class="skip-link" href="#pk-content">Skip to app details</a>
-<main class="pg-page" id="pk-content" tabindex="-1">
-    <nav class="pg-breadcrumb" aria-label="Breadcrumb">
-        <a href="../index.html">rEKANS Labs</a> /
-        <a href="../index.html#apps">Apps</a> /
-        PK Music Player
-    </nav>
+<body class="app-detail-page">
+    <a class="skip-link" href="#app-content">Skip to app details</a>
 
-    <header class="pg-hero">
-        <img
-            class="pg-icon"
-            src="icons/pk-music-player.png"
-            alt="PK Music Player app icon"
-            width="112"
-            height="112"
-        >
-        <div>
-            <h1>PK Music Player</h1>
-            <p class="pg-muted">Android application · Version 2.0.1</p>
-            <p class="pg-muted">By rEKANS Labs</p>
+    <header class="header">
+        <div class="container">
+            <a href="../index.html" class="logo" aria-label="rEKANS Labs home">
+                <img
+                    src="../assets/optimized/rekans-labs-logo.webp"
+                    alt=""
+                    class="header-logo"
+                    width="52"
+                    height="52"
+                >
+            </a>
+
+            <div class="header-actions">
+                <a class="header-button" href="../index.html#apps">All apps</a>
+
+                <button
+                    class="theme-toggle"
+                    type="button"
+                    data-theme-toggle
+                    aria-label="Switch to light theme"
+                    aria-pressed="false"
+                    title="Switch to light theme"
+                >
+                    <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" aria-hidden="true"
+                         focusable="false">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+                    </svg>
+                    <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true" focusable="false">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+            </div>
         </div>
     </header>
 
-    <section class="pg-section">
-        <h2>About this app</h2>
-        <p>
-            PK Music Player is an Android music player for audio files already
-            stored on your device. It provides library browsing, playlists,
-            playback controls and an optional update checker. Music is played
-            locally from the device; the app does not stream music from a
-            remote service.
-        </p>
-    </section>
+    <main class="app-detail" id="app-content" tabindex="-1">
+        <nav class="app-breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">rEKANS Labs</a> /
+            <a href="../index.html#apps">Apps</a> /
+            PK Music Player
+        </nav>
 
-    <section class="pg-section">
-        <h2>Features</h2>
-        <ul class="pg-features">
-            <li>Browse and play local audio files.</li>
-            <li>Create and manage playlists and favourites.</li>
-            <li>Playback queue with shuffle and repeat modes.</li>
-            <li>Album artwork display from the device media library.</li>
-            <li>Built-in equalizer.</li>
-            <li>Sleep timer.</li>
-            <li>Search across the music library.</li>
-            <li>Mini player and media notification with playback controls.</li>
-            <li>
-                Checks GitHub Releases for updates. Updates require a checksum
-                check and your confirmation in the Android installer; no silent
-                installation is performed.
-            </li>
-        </ul>
-        <p class="pg-muted">
-            Feature descriptions should be checked against the installed app version.
-        </p>
-    </section>
+        <header class="app-detail-hero">
+            <img
+                class="app-detail-icon"
+                src="icons/pk-music-player.png"
+                alt="PK Music Player app icon"
+                width="112"
+                height="112"
+            >
 
-    <section class="pg-section">
-        <h2>App requirements</h2>
-        <ul class="pg-features">
-            <li>Platform: Android</li>
-            <li>Minimum Android: Android 6.0 (API 23)</li>
-            <li>Target Android: Android 14 (API 34)</li>
-            <li>Built with Android SDK 36</li>
-            <li>Package: <code>com.rekans.pk</code></li>
-            <li>Version: 2.0.1</li>
-            <li>Version code: 8</li>
-            <li>APK size: approximately 3.8 MB (3,840,636 bytes)</li>
-        </ul>
-    </section>
+            <div class="app-detail-heading">
+                <h1>PK Music Player</h1>
+                <p class="app-detail-tagline">
+                    Play the music already on your device with playlists,
+                    album artwork, an equalizer and a sleep timer.
+                </p>
+                <div class="app-detail-badges">
+                    <span class="app-badge">Android</span>
+                    <span class="app-badge">Version 2.0.1</span>
+                    <span class="app-badge">3.8 MB</span>
+                    <span class="app-badge app-badge-red">Music &amp; Audio</span>
+                </div>
+            </div>
 
-    <section class="pg-section">
-        <h2>Permissions and privacy</h2>
-        <ul class="pg-features">
-            <li>
-                Audio storage access is used to find and read local music files
-                (<code>READ_MEDIA_AUDIO</code>, and <code>READ_EXTERNAL_STORAGE</code>
-                on older Android versions).
-            </li>
-            <li>
-                Notifications and foreground-service permissions are used for
-                the playback notification and background audio playback.
-            </li>
-            <li>
-                Internet and network-state access are used only for checking
-                GitHub Releases for app updates.
-            </li>
-            <li>
-                The install-packages permission is used only when you choose to
-                install a verified update. Android will still show its own
-                confirmation prompt.
-            </li>
-            <li>No analytics, tracking or advertising SDK is included in this app.</li>
-        </ul>
-    </section>
+            <div class="app-detail-actions">
+                <a
+                    class="app-download-button"
+                    href="downloads/pk-music-player-v2.0.1.apk"
+                    download
+                >Download APK</a>
+                <a
+                    class="app-download-button app-details-button"
+                    href="../changelog.html#pk-music-player"
+                >Release notes</a>
+            </div>
+        </header>
 
-    <section class="pg-section" id="download">
-        <h2>Download</h2>
-        <p>
-            Download the Android APK below. Check that the file size, SHA-256
-            checksum and signer digest match the information on this page.
-        </p>
-        <a
-            class="pg-download"
-            href="downloads/pk-music-player-v2.0.1.apk"
-            download
-        >Download PK Music Player APK</a>
+        <div class="app-detail-grid">
+            <div>
+                <section class="detail-section">
+                    <h2>About this app</h2>
+                    <p>
+                        PK Music Player is an Android music player for audio
+                        files already stored on your device. It provides library
+                        browsing, playlists, playback controls and an optional
+                        update checker. Music is played locally from the device;
+                        the app does not stream music from a remote service.
+                    </p>
+                </section>
 
-        <h3>SHA-256 checksum</h3>
-        <code class="pg-checksum">07bec56507b7f1368d37b82f525a561b7cf5da9e222ce948490b28ff749a31f8</code>
+                <section class="detail-section">
+                    <h2>Features</h2>
+                    <ul class="detail-features">
+                        <li>Browse and play local audio files.</li>
+                        <li>Create and manage playlists and favourites.</li>
+                        <li>Playback queue with shuffle and repeat modes.</li>
+                        <li>Album artwork display from the device media library.</li>
+                        <li>Built-in equalizer.</li>
+                        <li>Sleep timer.</li>
+                        <li>Search across the music library.</li>
+                        <li>Mini player and media notification with playback controls.</li>
+                        <li>
+                            Checks GitHub Releases for updates. Updates require a
+                            checksum check and your confirmation in the Android
+                            installer; no silent installation is performed.
+                        </li>
+                    </ul>
+                    <p class="detail-note">
+                        Feature descriptions should be checked against the
+                        installed app version.
+                    </p>
+                </section>
 
-        <h3>Release signer certificate SHA-256 digest</h3>
-        <code class="pg-checksum">3d79c5954abe85f68488dcf4b9fa5f6e3b2bf8a8e29a7311c08f8ddecb69982d</code>
-    </section>
+                <section class="detail-section">
+                    <h2>Permissions and privacy</h2>
+                    <ul class="detail-features">
+                        <li>
+                            Audio storage access is used to find and read local
+                            music files (<code>READ_MEDIA_AUDIO</code>, and
+                            <code>READ_EXTERNAL_STORAGE</code> on older Android
+                            versions).
+                        </li>
+                        <li>
+                            Notifications and foreground-service permissions are
+                            used for the playback notification and background
+                            audio playback.
+                        </li>
+                        <li>
+                            Internet and network-state access are used only for
+                            checking GitHub Releases for app updates.
+                        </li>
+                        <li>
+                            The install-packages permission is used only when you
+                            choose to install a verified update. Android will
+                            still show its own confirmation prompt.
+                        </li>
+                        <li>
+                            No analytics, tracking or advertising SDK is
+                            included in this app.
+                        </li>
+                    </ul>
+                </section>
 
-    <section class="pg-section">
-        <h2>Installation instructions</h2>
-        <ol class="pg-features">
-            <li>Download the APK to your Android device.</li>
-            <li>Open the downloaded APK file.</li>
-            <li>If Android asks, allow installation from that source.</li>
-            <li>Review the installation prompt and install the app.</li>
-        </ol>
-        <p class="pg-muted">
-            Only install APK files from sources you trust. Android may display
-            a security warning for applications installed outside the Play Store.
-        </p>
-    </section>
+                <section class="detail-section">
+                    <h2>App requirements</h2>
+                    <ul class="detail-features">
+                        <li>Platform: Android</li>
+                        <li>Minimum Android: Android 6.0 (API 23)</li>
+                        <li>Target Android: Android 14 (API 34)</li>
+                        <li>Built with Android SDK 36</li>
+                        <li>Package: <code>com.rekans.pk</code></li>
+                        <li>Version: 2.0.1</li>
+                        <li>Version code: 8</li>
+                        <li>APK size: approximately 3.8 MB (3,840,636 bytes)</li>
+                    </ul>
+                </section>
 
-    <footer class="pg-footer">
-        <a href="../index.html#apps">Back to rEKANS Labs apps</a>
-        <p class="pg-muted">rEKANS Labs · Apps &amp; Useful Tools</p>
-        <p>
-            <a href="../privacy.html">Privacy Policy</a> ·
-            <a href="../terms.html">Terms of Use</a> ·
-            <a href="../guides/password-security-android.html">Security Guide</a>
-        </p>
-    </footer>
-</main>
+                <section class="detail-section">
+                    <h2>Installation instructions</h2>
+                    <ol class="detail-features">
+                        <li>Download the APK to your Android device.</li>
+                        <li>Open the downloaded APK file.</li>
+                        <li>If Android asks, allow installation from that source.</li>
+                        <li>Review the installation prompt and install the app.</li>
+                    </ol>
+                    <p>
+                        Only install APK files from sources you trust. Android
+                        may display a security warning for applications
+                        installed outside the Play Store.
+                    </p>
+                </section>
+
+                <section class="detail-section" id="download">
+                    <h2>Download and verify</h2>
+                    <p>
+                        Download the Android APK below. Check that the file size,
+                        SHA-256 checksum and signer digest match the information
+                        on this page.
+                    </p>
+                    <a
+                        class="app-download-button"
+                        href="downloads/pk-music-player-v2.0.1.apk"
+                        download
+                    >Download PK Music Player APK</a>
+
+                    <h3>SHA-256 checksum</h3>
+                    <code class="detail-checksum">07bec56507b7f1368d37b82f525a561b7cf5da9e222ce948490b28ff749a31f8</code>
+
+                    <h3>Release signer certificate SHA-256 digest</h3>
+                    <code class="detail-checksum">3d79c5954abe85f68488dcf4b9fa5f6e3b2bf8a8e29a7311c08f8ddecb69982d</code>
+                </section>
+            </div>
+
+            <aside aria-label="App information and support">
+                <section class="detail-section">
+                    <h2>App information</h2>
+                    <ul class="detail-facts">
+                        <li><span>Version</span><span>2.0.1</span></li>
+                        <li><span>Platform</span><span>Android</span></li>
+                        <li><span>Category</span><span>Music &amp; Audio</span></li>
+                        <li><span>APK size</span><span>3.8 MB</span></li>
+                        <li><span>Minimum Android</span><span>6.0 (API 23)</span></li>
+                        <li><span>Target Android</span><span>14 (API 34)</span></li>
+                        <li><span>Package</span><span>com.rekans.pk</span></li>
+                        <li><span>Price</span><span>Free</span></li>
+                    </ul>
+                </section>
+
+                <section class="detail-section detail-support">
+                    <h2>Support</h2>
+                    <p>
+                        Need help with playback, updates or installation? Include
+                        your Android version and app version in your message.
+                    </p>
+                    <p>
+                        <a href="mailto:amisiklvn@gmail.com?subject=PK%20Music%20Player%20Support%20-%20rEKANS%20Labs">
+                            Email support
+                        </a>
+                    </p>
+                    <p>
+                        <a href="../faq.html#install">Installation FAQ</a>
+                    </p>
+                </section>
+
+                <section class="detail-section">
+                    <h2>Also from rEKANS Labs</h2>
+                    <p>
+                        Generate strong passwords and passphrases with adjustable
+                        length and strength feedback.
+                    </p>
+                    <p>
+                        <a href="password-generator.html">View Password Generator</a>
+                    </p>
+                </section>
+            </aside>
+        </div>
+
+        <footer class="detail-footer">
+            <a href="../index.html#apps">Back to all apps</a>
+            <p>
+                <a href="../faq.html">FAQ &amp; Support</a> ·
+                <a href="../changelog.html">Release Notes</a> ·
+                <a href="../privacy.html">Privacy Policy</a> ·
+                <a href="../terms.html">Terms of Use</a>
+            </p>
+        </footer>
+    </main>
 </body>
 </html>

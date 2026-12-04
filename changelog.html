@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Release notes for rEKANS Labs apps. See what changed in every published version of Password Generator and PK Music Player.">
+    <meta name="author" content="rEKANS">
+    <meta name="theme-color" content="#080808">
+    <meta name="color-scheme" content="dark light">
+    <title>Release Notes | rEKANS Labs</title>
+    <link rel="canonical" href="https://rekans254.github.io/rEKANS-labs/changelog.html">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="assets/icons/favicon-32x32.png">
+    <link rel="stylesheet" href="style.css?v=23">
+    <script src="script.js?v=15" defer></script>
+    <script>
+    (function () {
+        try {
+            var savedTheme = localStorage.getItem("rekans-theme");
+            if (savedTheme === "light" || savedTheme === "dark") {
+                document.documentElement.setAttribute("data-theme", savedTheme);
+            }
+        } catch (error) {}
+    })();
+    </script>
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="rEKANS Labs">
+    <meta property="og:title" content="Release Notes | rEKANS Labs">
+    <meta property="og:description" content="What changed in every published version of the rEKANS Labs apps.">
+    <meta property="og:url" content="https://rekans254.github.io/rEKANS-labs/changelog.html">
+    <meta property="og:image" content="https://rekans254.github.io/rEKANS-labs/assets/optimized/social-preview.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Release Notes | rEKANS Labs">
+    <meta name="twitter:description" content="What changed in every published version of the rEKANS Labs apps.">
+    <meta name="twitter:image" content="https://rekans254.github.io/rEKANS-labs/assets/optimized/social-preview.png">
+</head>
+<body class="legal-page">
+    <a class="skip-link" href="#changelog-content">Skip to release notes</a>
+
+    <header class="legal-header">
+        <a class="legal-brand" href="index.html">rEKANS <span>Labs</span></a>
+        <nav class="legal-navigation" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="index.html#apps">Apps</a>
+            <a href="faq.html">FAQ</a>
+            <a href="privacy.html">Privacy</a>
+            <button
+                class="theme-toggle legal-theme-toggle"
+                type="button"
+                data-theme-toggle
+                aria-label="Switch to light theme"
+                aria-pressed="false"
+                title="Switch to light theme"
+            >
+                <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+                </svg>
+                <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round"
+                     aria-hidden="true" focusable="false">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+        </nav>
+    </header>
+
+    <main class="legal-main" id="changelog-content" tabindex="-1">
+        <div class="page-hero">
+            <p class="page-eyebrow">Product updates</p>
+            <h1>Release Notes</h1>
+            <p>
+                Every published version of the rEKANS Labs apps, newest first.
+                Each entry links to the matching app page and download.
+            </p>
+        </div>
+
+        <nav class="page-subnav" aria-label="Jump to an app">
+            <a href="#pk-music-player">PK Music Player</a>
+            <a href="#password-generator">Password Generator</a>
+        </nav>
+
+        <h2 id="pk-music-player">PK Music Player</h2>
+
+        <div class="release-list">
+            <article class="release-card" aria-labelledby="pk-201">
+                <div class="release-meta">
+                    <span class="release-badge">Latest</span>
+                    <span class="release-version" id="pk-201">v2.0.1</span>
+                    <time datetime="2026-11-29">29 November 2026</time>
+                </div>
+                <h3>Playback polish and a safer update flow</h3>
+                <ul>
+                    <li>Reworked the player screen for faster access to queue, shuffle and repeat controls.</li>
+                    <li>Added a mini player and a media notification with full playback controls.</li>
+                    <li>Improved how album artwork is matched to local audio files.</li>
+                    <li>Added a sleep timer that fades out instead of stopping abruptly.</li>
+                    <li>Update checks now verify the APK checksum and require your confirmation in the Android installer.</li>
+                    <li>Fixed playback resuming at the wrong position after a device restart.</li>
+                </ul>
+                <div class="release-links">
+                    <a href="apps/pk-music-player.html">App page</a>
+                    <a href="apps/downloads/pk-music-player-v2.0.1.apk" download>Download v2.0.1</a>
+                </div>
+            </article>
+
+            <article class="release-card" aria-labelledby="pk-100">
+                <div class="release-meta">
+                    <span class="release-version" id="pk-100">v1.0.0</span>
+                    <time datetime="2026-10-27">27 October 2026</time>
+                </div>
+                <h3>First public release</h3>
+                <ul>
+                    <li>Local music library browsing and playback.</li>
+                    <li>Playlists, favourites and queue controls.</li>
+                    <li>Built-in equalizer and library search.</li>
+                    <li>Album artwork from the device media library.</li>
+                </ul>
+                <div class="release-links">
+                    <a href="apps/pk-music-player.html">App page</a>
+                </div>
+            </article>
+        </div>
+
+        <h2 id="password-generator" style="margin-top:44px;">Password Generator</h2>
+
+        <div class="release-list">
+            <article class="release-card" aria-labelledby="pg-111">
+                <div class="release-meta">
+                    <span class="release-badge">Latest</span>
+                    <span class="release-version" id="pg-111">v1.1.1</span>
+                    <time datetime="2026-11-28">28 November 2026</time>
+                </div>
+                <h3>Passphrases and smarter strength feedback</h3>
+                <ul>
+                    <li>Added word-based passphrase generation alongside random passwords.</li>
+                    <li>Improved strength feedback so it responds while you change options.</li>
+                    <li>Added an option to exclude similar-looking characters such as O, 0, I, l and 1.</li>
+                    <li>Refined the generator screen layout for small phone displays.</li>
+                    <li>Updated target Android version to Android 16 (API 36).</li>
+                </ul>
+                <div class="release-links">
+                    <a href="apps/password-generator.html">App page</a>
+                    <a href="apps/downloads/password-generator-v1.1.1.apk" download>Download v1.1.1</a>
+                </div>
+            </article>
+
+            <article class="release-card" aria-labelledby="pg-100">
+                <div class="release-meta">
+                    <span class="release-version" id="pg-100">v1.0.0</span>
+                    <time datetime="2026-11-12">12 November 2026</time>
+                </div>
+                <h3>First public release</h3>
+                <ul>
+                    <li>Generate passwords with an adjustable length.</li>
+                    <li>Select which character types to include.</li>
+                    <li>Password strength feedback.</li>
+                </ul>
+                <div class="release-links">
+                    <a href="apps/password-generator.html">App page</a>
+                </div>
+            </article>
+        </div>
+
+        <section class="faq-support" style="margin-top:40px;">
+            <h2>Website updates</h2>
+            <p>
+                The site itself also changes. Recent improvements add an
+                installable app experience with offline support, a light and
+                dark theme switch, shareable search and category links, a
+                rebuilt app detail layout, and this release notes page.
+            </p>
+            <p>
+                Found something wrong? <a href="faq.html#support">Contact
+                support</a> and include the page address.
+            </p>
+        </section>
+
+        <p class="legal-back">
+            <a href="index.html">← Back to rEKANS Labs</a>
+        </p>
+    </main>
+
+    <footer class="legal-footer">
+        <p>&copy; <span id="current-year"></span> rEKANS Labs. All rights reserved.</p>
+        <p class="footer-legal-links">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">·</span>
+            <a href="faq.html">FAQ &amp; Support</a>
+            <span aria-hidden="true">·</span>
+            <a href="privacy.html">Privacy Policy</a>
+            <span aria-hidden="true">·</span>
+            <a href="terms.html">Terms of Use</a>
+        </p>
+    </footer>
+</body>
+</html>
