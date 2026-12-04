@@ -10,10 +10,11 @@
     --surface: #12161F;
     --surface-light: #181D28;
 
-    --red: #FF2A4D;
-    --red-hover: #E01D3E;
-    --red-btn: #E11D48;
-    --red-btn-hover: #C4163C;
+    --red: #C8102E;
+    --red-hover: #A90D26;
+    --red-btn: #C8102E;
+    --red-btn-hover: #A90D26;
+    --red-text: #FF5A73;
 
     --sky-blue: #00D2FF;
     --blue-hover: #00B8E0;
@@ -23,7 +24,7 @@
     --border: #242B3B;
     --border-strong: #606B80;
 
-    --red-glow: rgba(255, 42, 77, 0.18);
+    --red-glow: rgba(200, 16, 46, 0.18);
     --blue-glow: rgba(0, 210, 255, 0.14);
 }
 
@@ -200,7 +201,7 @@ summary,
     background:
         radial-gradient(
             ellipse at 85% 35%,
-            rgba(255, 42, 77, 0.13),
+            rgba(200, 16, 46, 0.13),
             transparent 45%
         ),
         radial-gradient(
@@ -558,7 +559,7 @@ summary,
 }
 
 .footer-contact:hover {
-    color: var(--red);
+    color: var(--red-text);
     text-decoration: underline;
 }
 
@@ -1063,7 +1064,7 @@ body {
     background:
         radial-gradient(
             ellipse at 82% 25%,
-            rgba(255, 42, 77, 0.17),
+            rgba(200, 16, 46, 0.17),
             transparent 42%
         ),
         radial-gradient(
@@ -1407,7 +1408,7 @@ body {
     background:
         radial-gradient(
             ellipse at 10% 40%,
-            rgba(255, 42, 77, 0.07),
+            rgba(200, 16, 46, 0.07),
             transparent 55%
         ),
         var(--background);
@@ -1580,7 +1581,7 @@ body {
     }
 }
 
-/* REKANS CONTINUOUS TV TICKER V3 */
+/* REKANS HERO MARQUEE (slower, theme-coloured) */
 .hero .hero-headline {
     display: block;
     width: 100%;
@@ -1596,7 +1597,7 @@ body {
 .hero .hero-marquee-track {
     display: flex;
     width: max-content;
-    animation: rekansHeroTicker 8s linear infinite;
+    animation: rekansHeroTicker 20s linear infinite;
     will-change: transform;
 }
 
@@ -1615,19 +1616,19 @@ body {
     white-space: nowrap;
 }
 
-.hero .hero-word-red {
-    color: #ff3030;
+.hero .hero-word-red,
+.hero .hero-word-black {
+    color: var(--red);
 }
 
 .hero .hero-word-black {
-    color: #ff3030;
     background: transparent;
     padding: 0;
     border-radius: 0;
 }
 
 .hero .hero-word-blue {
-    color: #87ceeb;
+    color: var(--sky-blue);
 }
 
 @keyframes rekansHeroTicker {
@@ -1639,11 +1640,31 @@ body {
     }
 }
 
+/* Reduced-motion: show one static, wrapping headline instead of scrolling. */
+@media (prefers-reduced-motion: reduce) {
+    .hero .hero-headline {
+        overflow: visible;
+        white-space: normal;
+    }
 
+    .hero .hero-marquee-track {
+        display: block;
+        width: auto;
+        animation: none !important;
+        transform: none !important;
+        will-change: auto;
+    }
 
+    .hero .hero-marquee-group {
+        display: block;
+        padding-right: 0;
+        white-space: normal;
+    }
 
-/* Hero ticker intentionally continues regardless of reduced-motion preference. */
-
+    .hero .hero-marquee-group + .hero-marquee-group {
+        display: none;
+    }
+}
 
 /* REKANS CONSOLIDATED MOBILE NAVIGATION */
 
@@ -2134,7 +2155,7 @@ body {
         ),
         radial-gradient(
             ellipse at 10% 100%,
-            rgba(255, 42, 77, 0.11),
+            rgba(200, 16, 46, 0.11),
             transparent 48%
         ),
         linear-gradient(135deg, var(--surface-light), var(--surface));
@@ -2229,7 +2250,7 @@ body {
 
 .orbit-two {
     inset: 36px;
-    border-color: rgba(255, 42, 77, 0.3);
+    border-color: rgba(200, 16, 46, 0.3);
 }
 
 .creations-library-heading {
@@ -2288,7 +2309,7 @@ body {
     height: 62px;
     margin-bottom: 19px;
     color: var(--white);
-    background: rgba(255, 42, 77, 0.08);
+    background: rgba(200, 16, 46, 0.08);
     font-size: 1.8rem;
 }
 
@@ -2764,8 +2785,8 @@ html[data-theme="light"] .theme-toggle .theme-icon-moon {
     padding: 0 14px;
     border: 1px solid var(--red);
     border-radius: 9px;
-    background: rgba(255, 42, 77, 0.08);
-    color: var(--red);
+    background: rgba(200, 16, 46, 0.08);
+    color: var(--red-text);
     font: inherit;
     font-size: 0.84rem;
     font-weight: 800;
@@ -2994,8 +3015,8 @@ html[data-theme="light"] .theme-toggle .theme-icon-moon {
 }
 
 .app-badge-red {
-    border-color: rgba(255, 42, 77, 0.4);
-    color: var(--red);
+    border-color: rgba(200, 16, 46, 0.4);
+    color: var(--red-text);
 }
 
 .app-detail-actions {
@@ -3186,7 +3207,7 @@ html[data-theme="light"] .theme-toggle .theme-icon-moon {
     padding: 4px 9px;
     border: 1px solid var(--red);
     border-radius: 999px;
-    color: var(--red);
+    color: var(--red-text);
     font-size: 0.68rem;
     font-weight: 800;
     letter-spacing: 0.06em;
@@ -3441,6 +3462,7 @@ html[data-theme="light"] {
     --red-hover: #A90D26;
     --red-btn: #C8102E;
     --red-btn-hover: #A90D26;
+    --red-text: #C8102E;
 
     --sky-blue: #007A99;
     --blue-hover: #00637C;
@@ -3584,9 +3606,8 @@ html[data-theme="light"] .install-button {
     background: rgba(200, 16, 46, 0.06);
 }
 
-/* Hero ticker needs stronger colours on the light background. */
-html[data-theme="light"] .hero .hero-word-red,
-html[data-theme="light"] .hero .hero-word-black {
+/* Hero headline needs stronger colours on the light background. */
+html[data-theme="light"] .hero .hero-word-red {
     color: #C8102E;
 }
 
@@ -3635,19 +3656,6 @@ html[data-theme="light"] :where(
     clip: rect(0, 0, 0, 0) !important;
     white-space: nowrap !important;
     border: 0 !important;
-}
-
-/* Honour reduced-motion for the hero ticker as well. */
-@media (prefers-reduced-motion: reduce) {
-    .hero .hero-marquee-track {
-        animation: none !important;
-        transform: none !important;
-        will-change: auto;
-    }
-
-    .hero .hero-marquee-group[aria-hidden="true"] {
-        display: none;
-    }
 }
 
 @media (max-width: 820px) {
