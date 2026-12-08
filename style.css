@@ -1678,43 +1678,6 @@ body {
     }
 }
 
-/* Hero motion control — WCAG 2.2.2 requires a way to pause
-   content that moves automatically for more than 5 seconds. */
-.hero-motion-control {
-    display: flex;
-    justify-content: flex-end;
-    margin: -12px 0 16px;
-}
-
-.marquee-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 44px;
-    min-height: 44px;
-    padding: 8px 14px;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    background: transparent;
-    color: var(--muted);
-    font: inherit;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    cursor: pointer;
-}
-
-.marquee-toggle:hover,
-.marquee-toggle:focus-visible {
-    border-color: var(--red);
-    color: var(--white);
-}
-
-.hero .hero-marquee-track.is-paused {
-    animation-play-state: paused !important;
-}
-
 /* REKANS CONSOLIDATED MOBILE NAVIGATION */
 
 @media screen and (max-width: 600px) {

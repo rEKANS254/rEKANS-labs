@@ -673,26 +673,6 @@ if ("IntersectionObserver" in window) {
     setInterval(updateLocalClock, 1000);
 })();
 
-/* HERO MARQUEE PAUSE CONTROL (WCAG 2.2.2) */
-
-(() => {
-    const toggle = document.querySelector("[data-marquee-toggle]");
-    const track = document.querySelector(".hero-marquee-track");
-
-    if (!toggle || !track) return;
-
-    toggle.addEventListener("click", () => {
-        const paused = track.classList.toggle("is-paused");
-
-        toggle.setAttribute("aria-pressed", String(paused));
-        toggle.setAttribute(
-            "aria-label",
-            paused ? "Resume headline animation" : "Pause headline animation"
-        );
-        toggle.textContent = paused ? "Play" : "Pause";
-    });
-})();
-
 /* REKANS FEEDBACK FEATURE V1 */
 
 const feedbackForm = document.getElementById("feedback-form");

@@ -5,7 +5,7 @@
 
 "use strict";
 
-const CACHE_VERSION = "rekans-labs-v10";
+const CACHE_VERSION = "rekans-labs-v11";
 const OFFLINE_URL = "offline.html";
 
 const PRECACHE_URLS = [
@@ -18,8 +18,8 @@ const PRECACHE_URLS = [
     "terms.html",
     "404.html",
     "manifest.json",
-    "style.css?v=39",
-    "script.js?v=16",
+    "style.css?v=40",
+    "script.js?v=17",
     "apps/apps.json",
     "apps/password-generator.html",
     "apps/pk-music-player.html",
