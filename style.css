@@ -1631,7 +1631,7 @@ body {
 .hero .hero-marquee-track {
     display: flex;
     width: max-content;
-    animation: rekansHeroTicker 4s linear infinite;
+    animation: rekansHeroTicker 2s linear infinite;
     will-change: transform;
 }
 
@@ -1672,8 +1672,8 @@ body {
    Overrides the global reduced-motion reset above. */
 @media (prefers-reduced-motion: reduce) {
     .hero .hero-marquee-track {
-        animation: rekansHeroTicker 4s linear infinite !important;
-        animation-duration: 4s !important;
+        animation: rekansHeroTicker 2s linear infinite !important;
+        animation-duration: 2s !important;
         animation-iteration-count: infinite !important;
         animation-play-state: running !important;
     }
