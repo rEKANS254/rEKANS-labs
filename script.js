@@ -601,6 +601,284 @@ if (clearFiltersButton && searchInput) {
 }
 
 
+/* LIVE SEARCH RESULTS UNDER THE BAR */
+
+(() => {
+    const list = document.getElementById("search-suggestions");
+
+    if (!searchInput || !list) return;
+
+    const MAX_RESULTS = 6;
+
+    let apps = null;
+    let loadingApps = false;
+    let loadStarted = false;
+    let activeIndex = -1;
+    let renderToken = 0;
+
+    function safeLink(value) {
+        const raw = String(value || "").trim();
+
+        if (!raw) return "";
+        if (/[a-z]+:\/\//i.test(raw)) return "";
+        if (raw.startsWith("/") || raw.includes("..")) return "";
+
+        return /\.html?$/i.test(raw) ? raw : "";
+    }
+
+    function fromCatalogueApp(app) {
+        return {
+            name: String(app.name || ""),
+            description: String(app.description || ""),
+            category: String(app.category || ""),
+            platform: String(app.platform || "Android"),
+            fileSize: String(app.fileSize || ""),
+            href: safeLink(app.details)
+        };
+    }
+
+    function fromNormalizedApp(app) {
+        return {
+            name: String(app.name || ""),
+            description: String(app.description || ""),
+            category: String(app.category || ""),
+            platform: String(app.platform || "Android"),
+            fileSize: String(app.fileSize || ""),
+            href: safeLink(app.detailsUrl)
+        };
+    }
+
+    async function ensureApps() {
+        if (apps) return apps;
+
+        if (typeof window.getSearchableApps === "function") {
+            const ready = window.getSearchableApps();
+
+            if (ready && ready.length) {
+                apps = ready.map(fromNormalizedApp);
+            }
+        }
+
+        if (apps && apps.length) return apps;
+
+        if (loadStarted) return apps || [];
+
+        loadStarted = true;
+        loadingApps = true;
+
+        try {
+            const response = await fetch("apps/apps.json", {
+                cache: "no-cache"
+            });
+
+            if (response.ok) {
+                const data = await response.json();
+                const raw = data && Array.isArray(data.apps) ? data.apps : [];
+
+                apps = raw.map(fromCatalogueApp).filter(
+                    app => app.name && app.href
+                );
+            } else {
+                apps = [];
+            }
+        } catch (error) {
+            apps = [];
+        } finally {
+            loadingApps = false;
+        }
+
+        return apps;
+    }
+
+    function score(app, query) {
+        const name = app.name.toLowerCase();
+
+        if (name === query) return 4;
+        if (name.startsWith(query)) return 3;
+        if (name.includes(query)) return 2;
+
+        if (app.category.toLowerCase().includes(query)) return 1;
+
+        if (
+            app.description.toLowerCase().includes(query) ||
+            app.platform.toLowerCase().includes(query)
+        ) {
+            return 0.5;
+        }
+
+        return 0;
+    }
+
+    function closeList() {
+        list.hidden = true;
+        list.replaceChildren();
+        list.removeAttribute("data-query");
+        list._options = [];
+        activeIndex = -1;
+        searchInput.setAttribute("aria-expanded", "false");
+        searchInput.removeAttribute("aria-activedescendant");
+    }
+
+    function setActive(nextIndex, options) {
+        activeIndex = nextIndex;
+
+        options.forEach((option, index) => {
+            const isActive = index === activeIndex;
+            option.classList.toggle("is-active", isActive);
+
+            if (isActive) {
+                searchInput.setAttribute("aria-activedescendant", option.id);
+
+                if (typeof option.scrollIntoView === "function") {
+                    option.scrollIntoView({ block: "nearest" });
+                }
+            }
+        });
+
+        if (activeIndex === -1) {
+            searchInput.removeAttribute("aria-activedescendant");
+        }
+    }
+
+    function render(matches, query) {
+        list.replaceChildren();
+
+        if (!matches.length) {
+            closeList();
+            return;
+        }
+
+        const options = [];
+
+        matches.forEach((app, index) => {
+            const link = document.createElement("a");
+            link.className = "search-suggestion";
+            link.id = "search-suggestion-" + index;
+            link.href = app.href;
+            link.setAttribute("role", "option");
+            link.setAttribute("aria-selected", "false");
+
+            const body = document.createElement("span");
+            body.className = "search-suggestion-body";
+
+            const name = document.createElement("span");
+            name.className = "search-suggestion-name";
+            name.textContent = app.name;
+
+            const meta = document.createElement("span");
+            meta.className = "search-suggestion-meta";
+            meta.textContent = [app.category, app.platform, app.fileSize]
+                .filter(Boolean)
+                .join(" · ");
+
+            body.appendChild(name);
+            body.appendChild(meta);
+
+            const arrow = document.createElement("span");
+            arrow.className = "search-suggestion-arrow";
+            arrow.setAttribute("aria-hidden", "true");
+            arrow.textContent = "→";
+
+            link.appendChild(body);
+            link.appendChild(arrow);
+
+            link.addEventListener("mouseenter", () => {
+                setActive(index, options);
+            });
+
+            list.appendChild(link);
+            options.push(link);
+        });
+
+        list.hidden = false;
+        list.setAttribute("data-query", query);
+        searchInput.setAttribute("aria-expanded", "true");
+        activeIndex = -1;
+        searchInput.removeAttribute("aria-activedescendant");
+
+        list._options = options;
+    }
+
+    async function update() {
+        const query = searchInput.value.trim().toLowerCase();
+
+        if (query === "") {
+            closeList();
+            return;
+        }
+
+        const token = ++renderToken;
+        const catalogue = await ensureApps();
+
+        if (token !== renderToken) return;
+
+        if (!catalogue.length) {
+            if (loadingApps) return;
+            closeList();
+            return;
+        }
+
+        const matches = catalogue
+            .map(app => ({ app, rank: score(app, query) }))
+            .filter(entry => entry.rank > 0)
+            .sort((a, b) => b.rank - a.rank)
+            .slice(0, MAX_RESULTS)
+            .map(entry => entry.app);
+
+        if (token !== renderToken) return;
+
+        render(matches, query);
+    }
+
+    searchInput.addEventListener("input", update);
+    searchInput.addEventListener("focus", () => {
+        if (searchInput.value.trim() !== "") update();
+    });
+
+    searchInput.addEventListener("keydown", (event) => {
+        const options = list._options || [];
+
+        if (event.key === "Escape") {
+            closeList();
+            return;
+        }
+
+        if (list.hidden || !options.length) {
+            return;
+        }
+
+        if (event.key === "ArrowDown") {
+            event.preventDefault();
+            setActive((activeIndex + 1) % options.length, options);
+            return;
+        }
+
+        if (event.key === "ArrowUp") {
+            event.preventDefault();
+            const next = activeIndex <= 0 ? options.length - 1 : activeIndex - 1;
+            setActive(next, options);
+            return;
+        }
+
+        if (event.key === "Enter" && activeIndex >= 0 && options[activeIndex]) {
+            event.preventDefault();
+            window.location.href = options[activeIndex].href;
+        }
+    });
+
+    document.addEventListener("click", (event) => {
+        if (event.target === searchInput) return;
+        if (list.contains(event.target)) return;
+
+        closeList();
+    });
+
+    if (clearButton) {
+        clearButton.addEventListener("click", closeList);
+    }
+})();
+
+
 /* ACTIVE NAVIGATION SECTION */
 
 const navigationLinks = document.querySelectorAll(".navigation a");
@@ -1225,6 +1503,9 @@ window.addEventListener(
     }
 
     window.filterAppCards = updateVisibility;
+
+    window.getSearchableApps = () =>
+        state.entries.map(({ app }) => app);
 
     window.getAppFilters = () => {
         const activeCategory = state.categories.find(
