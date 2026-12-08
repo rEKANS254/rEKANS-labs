@@ -71,6 +71,39 @@ button,
 summary,
 [role="button"] {
     touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Nothing turns blue on interaction: no tap flash, no blue text
+   selection, no blue native form-control accents, and no browser
+   default (blue) focus ring. Static blue accents elsewhere stay. */
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    accent-color: var(--red);
+    caret-color: var(--red-text);
+}
+
+::selection {
+    background: rgba(200, 16, 46, 0.92);
+    color: #fff;
+}
+
+input,
+textarea,
+select {
+    accent-color: var(--red);
+    caret-color: var(--red-text);
+}
+
+:focus:not(:focus-visible) {
+    outline: none;
+}
+
+:focus {
+    outline-color: var(--red);
 }
 
 /* GENERAL CONTAINER */
@@ -141,7 +174,7 @@ summary,
 
 .navigation a:hover,
 .navigation a[aria-current="location"] {
-    color: var(--sky-blue);
+    color: var(--red-text);
 }
 
 /* MOBILE MENU BUTTON */
@@ -320,9 +353,9 @@ summary,
 }
 
 .catalog-card:hover {
-    border-color: var(--sky-blue);
+    border-color: var(--red);
     transform: translateY(-3px);
-    box-shadow: 0 8px 24px var(--blue-glow);
+    box-shadow: 0 8px 24px var(--red-glow);
 }
 
 .catalog-card[hidden] {
@@ -349,9 +382,9 @@ summary,
 }
 
 .empty-state:hover {
-    border-color: var(--sky-blue);
+    border-color: var(--red);
     transform: translateY(-3px);
-    box-shadow: 0 8px 25px var(--blue-glow);
+    box-shadow: 0 8px 25px var(--red-glow);
 }
 
 .empty-state-icon {
@@ -471,7 +504,7 @@ summary,
 .search-control input:focus-visible,
 .search-control button:focus-visible,
 .request-link:focus-visible {
-    outline: 2px solid var(--sky-blue);
+    outline: 2px solid var(--red);
     outline-offset: 3px;
 }
 
@@ -489,8 +522,8 @@ summary,
 }
 
 .search-control button:hover {
-    border-color: var(--sky-blue);
-    background: rgba(0, 210, 255, 0.07);
+    border-color: var(--red);
+    background: rgba(200, 16, 46, 0.07);
 }
 
 .search-status {
@@ -743,7 +776,7 @@ summary,
 }
 
 .sound-toggle:hover {
-    background: rgba(0, 210, 255, 0.1);
+    background: rgba(200, 16, 46, 0.12);
 }
 
 /* ANIMATIONS */
@@ -780,12 +813,12 @@ summary,
 
 a:focus-visible,
 button:focus-visible {
-    outline: 2px solid var(--sky-blue);
+    outline: 2px solid var(--red);
     outline-offset: 4px;
 }
 
 .menu-toggle:focus-visible {
-    outline: 2px solid var(--sky-blue);
+    outline: 2px solid var(--red);
     outline-offset: 3px;
 }
 
@@ -1043,7 +1076,7 @@ body {
     left: 0;
     height: 2px;
     content: "";
-    background: var(--sky-blue);
+    background: var(--red);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.2s ease;
@@ -1166,9 +1199,9 @@ body {
 }
 
 .search-control input:focus:not(:focus-visible) {
-    border-color: var(--sky-blue);
+    border-color: var(--red);
     outline: none;
-    box-shadow: 0 0 0 4px var(--blue-glow);
+    box-shadow: 0 0 0 4px var(--red-glow);
 }
 
 .search-control button {
@@ -1467,9 +1500,9 @@ body {
 .feedback-field input:focus-visible,
 .feedback-field select:focus-visible,
 .feedback-field textarea:focus-visible {
-    outline: 2px solid var(--sky-blue);
+    outline: 2px solid var(--red);
     outline-offset: 3px;
-    border-color: var(--sky-blue);
+    border-color: var(--red);
 }
 
 .feedback-form .hero-button {
@@ -1597,7 +1630,7 @@ body {
 .hero .hero-marquee-track {
     display: flex;
     width: max-content;
-    animation: rekansHeroTicker 10s linear infinite;
+    animation: rekansHeroTicker 4s linear infinite;
     will-change: transform;
 }
 
@@ -1638,11 +1671,48 @@ body {
    Overrides the global reduced-motion reset above. */
 @media (prefers-reduced-motion: reduce) {
     .hero .hero-marquee-track {
-        animation: rekansHeroTicker 10s linear infinite !important;
-        animation-duration: 10s !important;
+        animation: rekansHeroTicker 4s linear infinite !important;
+        animation-duration: 4s !important;
         animation-iteration-count: infinite !important;
         animation-play-state: running !important;
     }
+}
+
+/* Hero motion control — WCAG 2.2.2 requires a way to pause
+   content that moves automatically for more than 5 seconds. */
+.hero-motion-control {
+    display: flex;
+    justify-content: flex-end;
+    margin: -12px 0 16px;
+}
+
+.marquee-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.marquee-toggle:hover,
+.marquee-toggle:focus-visible {
+    border-color: var(--red);
+    color: var(--white);
+}
+
+.hero .hero-marquee-track.is-paused {
+    animation-play-state: paused !important;
 }
 
 /* REKANS CONSOLIDATED MOBILE NAVIGATION */
@@ -1861,7 +1931,7 @@ body {
 }
 
 .app-category-button:hover {
-    border-color: var(--sky-blue);
+    border-color: var(--red);
     color: var(--white);
 }
 
@@ -1873,7 +1943,7 @@ body {
 
 .app-category-button:focus-visible,
 .app-scroll-button:focus-visible {
-    outline: 2px solid var(--sky-blue);
+    outline: 2px solid var(--red);
     outline-offset: 2px;
 }
 
@@ -1904,8 +1974,8 @@ body {
 }
 
 .app-scroll-button:hover:not(:disabled) {
-    border-color: var(--sky-blue);
-    color: var(--sky-blue);
+    border-color: var(--red);
+    color: var(--red-text);
 }
 
 .app-scroll-button:disabled {
@@ -1932,7 +2002,7 @@ body {
 }
 
 #apps-container.app-carousel:focus-visible {
-    outline: 2px solid var(--sky-blue);
+    outline: 2px solid var(--red);
     outline-offset: 4px;
 }
 
@@ -2067,7 +2137,7 @@ body {
 }
 
 .app-download-button:focus-visible {
-    outline: 2px solid var(--sky-blue);
+    outline: 2px solid var(--red);
     outline-offset: 3px;
 }
 
@@ -2549,7 +2619,7 @@ body {
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-    outline: 2px solid var(--sky-blue);
+    outline: 2px solid var(--red);
     outline-offset: 3px;
 }
 
@@ -2571,8 +2641,8 @@ textarea:focus-visible {
 }
 
 .app-details-button:hover {
-    background: var(--sky-blue);
-    color: #07111a;
+    background: var(--red-btn);
+    color: #fff;
     opacity: 1;
 }
 
@@ -2733,8 +2803,8 @@ html[data-theme="light"] {
 
 .theme-toggle:hover,
 .header-button:hover {
-    border-color: var(--sky-blue);
-    color: var(--sky-blue);
+    border-color: var(--red);
+    color: var(--red-text);
 }
 
 .theme-toggle svg {
@@ -2821,8 +2891,8 @@ html[data-theme="light"] .theme-toggle .theme-icon-moon {
 }
 
 .filter-clear:hover {
-    border-color: var(--sky-blue);
-    background: var(--blue-glow);
+    border-color: var(--red);
+    background: var(--red-glow);
 }
 
 /* SHARED INNER PAGES */
@@ -3605,7 +3675,7 @@ html[data-theme="light"] .hero .hero-word-blue {
     summary,
     [tabindex]:not([tabindex="-1"])
 ):focus-visible {
-    outline: 2px solid var(--sky-blue);
+    outline: 2px solid var(--red);
     outline-offset: 3px;
 }
 
@@ -3618,7 +3688,7 @@ html[data-theme="light"] :where(
     summary,
     [tabindex]:not([tabindex="-1"])
 ):focus-visible {
-    outline-color: #005E75;
+    outline-color: var(--red);
 }
 
 [id] {
