@@ -43,7 +43,7 @@ function updateThemeControls(theme) {
     });
 
     document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
-        meta.setAttribute("content", theme === "light" ? "#F7F4EF" : "#080808");
+        meta.setAttribute("content", theme === "light" ? "#F7F4EF" : "#0A0C10");
     });
 }
 

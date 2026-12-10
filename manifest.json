@@ -8,7 +8,7 @@
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "background_color": "#0A0C10",
-  "theme_color": "#080808",
+  "theme_color": "#0A0C10",
   "orientation": "portrait",
   "categories": ["utilities", "productivity", "entertainment"],
   "lang": "en",
