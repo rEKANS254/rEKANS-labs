@@ -55,7 +55,8 @@
 
     <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="style.css?v=44">
-    <script src="script.js?v=19" defer></script>
+    <script src="script.js?v=20" defer></script>
+    <script src="sponsors.js?v=1" defer></script>
     <link rel="canonical" href="https://rekans254.github.io/rEKANS-labs/">
 
     <script type="application/ld+json">
@@ -209,6 +210,7 @@
                 <a href="#feedback">Feedback</a>
                 <a href="#faq">FAQ</a>
                 <a href="#about">About</a>
+                <a href="advertise.html">Advertise</a>
             </nav>
 
     <!-- MAIN CONTENT -->
@@ -234,6 +236,18 @@
                         </span>
                     </span>
                 </h1>
+
+                <button
+                    type="button"
+                    class="hero-marquee-play"
+                    data-hero-marquee-play
+                    aria-pressed="false"
+                    aria-label="Play headline animation"
+                    title="Play headline animation"
+                >
+                    <span class="hero-marquee-play-icon" aria-hidden="true">▶</span>
+                    <span class="hero-marquee-play-text">Play headline animation</span>
+                </button>
 
                 <!-- LIVE SEARCH -->
                 <form class="search-form" id="site-search-form" role="search">
@@ -688,6 +702,33 @@
             </div>
         </section>
 
+        <!-- SPONSORED PLACEMENTS (manually approved only) -->
+        <section id="sponsored" class="section sponsored-section" hidden data-sponsored-section>
+            <div class="container">
+                <p class="creations-eyebrow">PAID PLACEMENTS</p>
+
+                <h2>Sponsored</h2>
+
+                <p>
+                    Placements from approved advertisers. Each one is reviewed
+                    manually before it appears, and every card is labelled as
+                    sponsored.
+                </p>
+
+                <div
+                    data-sponsored-listings
+                    data-sponsored-placement="homepage-card"
+                    hidden
+                ></div>
+
+                <p class="sponsored-cta">
+                    <a href="advertise.html" class="sponsored-cta-link">
+                        Advertise with rEKANS Labs →
+                    </a>
+                </p>
+            </div>
+        </section>
+
         <!-- LEARNING GUIDES -->
         <section id="guides" class="section guide-promotion">
             <div class="container">
@@ -746,6 +787,8 @@
                 <a href="terms.html">Terms of Use</a>
                 <span aria-hidden="true">·</span>
                 <a href="guides/password-security-android.html">Security Guide</a>
+                <span aria-hidden="true">·</span>
+                <a href="advertise.html">Advertise With Us</a>
             </p>
 
         </div>

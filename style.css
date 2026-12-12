@@ -1753,14 +1753,58 @@ body {
     }
 }
 
-/* Keep the Explore ticker moving even with Android "Remove animations" ON.
-   Overrides the global reduced-motion reset above. */
+/* Hero headline play control.
+   Hidden normally: the ticker already moves. It appears only for visitors
+   who prefer reduced motion, where the headline starts frozen. */
+.hero .hero-marquee-play {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    margin: -10px 0 24px;
+    padding: 0.42rem 0.95rem;
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.hero .hero-marquee-play:hover {
+    color: var(--white);
+    border-color: var(--sky-blue);
+    background: rgba(0, 210, 255, 0.08);
+}
+
+.hero .hero-marquee-play:focus-visible {
+    outline: 2px solid var(--sky-blue);
+    outline-offset: 3px;
+}
+
+.hero .hero-marquee-play-icon {
+    font-size: 0.7em;
+    line-height: 1;
+}
+
+/* Respect reduced motion: the headline stays still and readable, and the
+   Play control becomes available. Play restarts the ticker on request. */
 @media (prefers-reduced-motion: reduce) {
     .hero .hero-marquee-track {
+        animation: none !important;
+        will-change: auto;
+    }
+
+    .hero.hero-marquee-enhanced .hero-marquee-play {
+        display: inline-flex;
+    }
+
+    .hero.hero-marquee-playing .hero-marquee-track {
         animation: rekansHeroTicker 3s linear infinite !important;
-        animation-duration: 3s !important;
-        animation-iteration-count: infinite !important;
-        animation-play-state: running !important;
+        will-change: transform;
     }
 }
 
@@ -3823,5 +3867,144 @@ html[data-theme="light"] :where(
 @media screen and (max-width: 600px) {
     .header.menu-open .header-actions > :not(.menu-toggle) {
         display: none;
+    }
+}
+
+/* =========================================
+   rEKANS SPONSORED PLACEMENTS
+   Used by sponsors.js on the homepage and the advertise page.
+   Only manually approved listings are ever rendered.
+   ========================================= */
+
+.sponsored-section .container > p {
+    max-width: 680px;
+    color: var(--muted);
+    line-height: 1.85;
+}
+
+[data-sponsored-listings][hidden] {
+    display: none;
+}
+
+.sponsor-grid {
+    display: grid;
+    gap: 16px;
+    margin-top: 22px;
+}
+
+.sponsor-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+}
+
+.sponsor-card-media {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--surface-light);
+}
+
+.sponsor-card-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sponsor-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px;
+}
+
+.sponsor-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.sponsor-card-label {
+    padding: 2px 7px;
+    border: 1px solid var(--red);
+    border-radius: 4px;
+    color: var(--red-text);
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.sponsor-card-category,
+.sponsor-card-badge {
+    color: var(--muted);
+    font-size: 0.72rem;
+}
+
+.sponsor-card-title {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+.sponsor-card-title a {
+    color: var(--white);
+    text-decoration: none;
+}
+
+.sponsor-card-title a:hover,
+.sponsor-card-title a:focus-visible {
+    color: var(--red-text);
+    text-decoration: underline;
+}
+
+.sponsor-card-description {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.86rem;
+    line-height: 1.65;
+}
+
+.sponsor-card-advertiser {
+    margin: auto 0 0;
+    padding-top: 8px;
+    color: var(--muted);
+    font-size: 0.76rem;
+}
+
+.sponsor-disclosure {
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: 0.76rem;
+}
+
+.sponsored-cta {
+    margin: 18px 0 0;
+}
+
+.sponsored-cta-link {
+    color: var(--sky-blue);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.sponsored-cta-link:hover {
+    color: var(--red);
+    text-decoration: underline;
+}
+
+html[data-theme="light"] .sponsor-card {
+    background: #FFFFFF;
+}
+
+@media (min-width: 760px) {
+    .sponsor-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "notes": [
+    "MANUAL APPROVAL FILE.",
+    "Only entries listed here appear on the public website.",
+    "Add an entry only after you have reviewed the advertiser and the destination URL.",
+    "Never paste HTML, scripts or iframes into these values. Plain text only.",
+    "Supported status values: pending, approved, payment_pending, active, rejected, expired.",
+    "Entries are shown publicly only when status is \"active\" AND today is between startDate and endDate.",
+    "Dates use YYYY-MM-DD. To end a campaign early, set endDate to a past date or change the status."
+  ],
+  "placements": [
+    {
+      "id": "homepage-card",
+      "label": "Homepage sponsored card"
+    },
+    {
+      "id": "advertise-page",
+      "label": "Advertise page spotlight"
+    }
+  ],
+  "listings": []
+}
