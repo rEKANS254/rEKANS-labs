@@ -46,6 +46,7 @@ body {
     color: var(--white);
     font-family: Arial, Helvetica, sans-serif;
     line-height: 1.6;
+    overflow-x: hidden;
 }
 
 body.intro-active,
@@ -1823,10 +1824,10 @@ body {
 
 @media (max-width: 768px) {
     .music-control {
-        width: 40px;
-        height: 40px;
-        font-size: 1rem;
-        top: 30%;
+        width: 48px;
+        height: 48px;
+        font-size: 1.1rem;
+        top: 35%;
         right: 20px;
     }
 }
