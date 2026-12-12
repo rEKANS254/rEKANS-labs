@@ -1768,8 +1768,8 @@ body {
 /* FLOATING BACKGROUND MUSIC CONTROL */
 .music-control {
     position: absolute;
-    top: -14px;
-    right: 20px;
+    top: 30%;
+    right: 30px;
     width: 44px;
     height: 44px;
     border-radius: 50%;
@@ -1781,7 +1781,7 @@ body {
     place-items: center;
     font-size: 1.15rem;
     line-height: 1;
-    z-index: 10;
+    z-index: 50;
     transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease, transform 0.1s ease;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
 }
@@ -1826,8 +1826,8 @@ body {
         width: 40px;
         height: 40px;
         font-size: 1rem;
-        top: -12px;
-        right: 16px;
+        top: 30%;
+        right: 20px;
     }
 }
 
