@@ -1656,3 +1656,144 @@ window.addEventListener(
     loadApps();
 })();
 
+
+/* FLOATING BACKGROUND MUSIC CONTROLLER
+   Plays a single MP3 on demand. No autoplay. One audio element only.
+   Designed so additional songs can be added later via the songs array. */
+
+(function () {
+    const button = document.getElementById("music-control");
+    if (!button) return; // Only present on homepage
+
+    // Future expansion: add more songs here. Only one is active initially.
+    const songs = [
+        {
+            src: "assets/music/im-god-slowed.mp3",
+            label: "Background music"
+        }
+    ];
+
+    let currentIndex = 0;
+    let audio = null;
+    let isPlaying = false;
+    let hasErrored = false;
+
+    // Restore playback state across internal navigation (sessionStorage)
+    const stored = sessionStorage.getItem("rekans-music-state");
+    let resumeState = null;
+    if (stored) {
+        try { resumeState = JSON.parse(stored); } catch (e) {}
+    }
+
+    function createAudio() {
+        if (audio) return audio;
+        const el = new Audio(songs[currentIndex].src);
+        el.preload = "metadata"; // do not download the entire 12 MB file upfront
+        el.volume = 1.0;
+
+        el.addEventListener("loadedmetadata", () => {
+            if (resumeState && audio === el) {
+                el.currentTime = resumeState.currentTime || 0;
+                if (resumeState.playing) {
+                    el.play().catch(() => {});
+                }
+                resumeState = null; // consumed
+            }
+        });
+
+        el.addEventListener("error", () => {
+            console.warn("rEKANS Labs music failed to load:", el.error);
+            hasErrored = true;
+            updateIcons(false);
+        });
+
+        el.addEventListener("play", () => {
+            isPlaying = true;
+            updateIcons(true);
+            saveState();
+        });
+
+        el.addEventListener("pause", () => {
+            isPlaying = false;
+            updateIcons(false);
+            saveState();
+        });
+
+        el.addEventListener("ended", () => {
+            isPlaying = false;
+            updateIcons(false);
+            saveState();
+        });
+
+        audio = el;
+        return el;
+    }
+
+    function updateIcons(playing) {
+        const playIcon = button.querySelector(".music-icon-play");
+        const pauseIcon = button.querySelector(".music-icon-pause");
+        if (!playIcon || !pauseIcon) return;
+        if (playing) {
+            playIcon.hidden = true;
+            pauseIcon.hidden = false;
+            button.setAttribute("aria-label", "Pause background music");
+            button.setAttribute("title", "Pause background music");
+        } else {
+            playIcon.hidden = false;
+            pauseIcon.hidden = true;
+            button.setAttribute("aria-label", "Play background music");
+            button.setAttribute("title", "Play background music");
+        }
+    }
+
+    function saveState() {
+        try {
+            sessionStorage.setItem("rekans-music-state", JSON.stringify({
+                playing: isPlaying && audio && !audio.paused,
+                currentTime: audio ? audio.currentTime : 0,
+                songIndex: currentIndex
+            }));
+        } catch (e) {}
+    }
+
+    function play() {
+        if (hasErrored) {
+            hasErrored = false;
+            audio = null;
+        }
+        const el = createAudio();
+        const promise = el.play();
+        if (promise) {
+            promise.then(() => {
+                isPlaying = true;
+                updateIcons(true);
+                saveState();
+            }).catch((error) => {
+                console.warn("rEKANS Labs music playback blocked:", error);
+                hasErrored = true;
+                isPlaying = false;
+                updateIcons(false);
+            });
+        }
+    }
+
+    function pause() {
+        if (!audio) return;
+        audio.pause();
+        isPlaying = false;
+        updateIcons(false);
+        saveState();
+    }
+
+    function toggle() {
+        if (isPlaying) {
+            pause();
+        } else {
+            play();
+        }
+    }
+
+    button.addEventListener("click", toggle);
+    updateIcons(false);
+})();
+
