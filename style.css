@@ -1753,58 +1753,14 @@ body {
     }
 }
 
-/* Hero headline play control.
-   Hidden normally: the ticker already moves. It appears only for visitors
-   who prefer reduced motion, where the headline starts frozen. */
-.hero .hero-marquee-play {
-    display: none;
-    align-items: center;
-    gap: 0.5rem;
-    margin: -10px 0 24px;
-    padding: 0.42rem 0.95rem;
-    font: inherit;
-    font-size: 0.82rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    color: var(--white);
-    background: transparent;
-    border: 1px solid var(--border-strong);
-    border-radius: 999px;
-    cursor: pointer;
-    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
-}
-
-.hero .hero-marquee-play:hover {
-    color: var(--white);
-    border-color: var(--sky-blue);
-    background: rgba(0, 210, 255, 0.08);
-}
-
-.hero .hero-marquee-play:focus-visible {
-    outline: 2px solid var(--sky-blue);
-    outline-offset: 3px;
-}
-
-.hero .hero-marquee-play-icon {
-    font-size: 0.7em;
-    line-height: 1;
-}
-
-/* Respect reduced motion: the headline stays still and readable, and the
-   Play control becomes available. Play restarts the ticker on request. */
+/* Keep the Explore ticker moving even with Android "Remove animations" ON.
+   Overrides the global reduced-motion reset above. */
 @media (prefers-reduced-motion: reduce) {
     .hero .hero-marquee-track {
-        animation: none !important;
-        will-change: auto;
-    }
-
-    .hero.hero-marquee-enhanced .hero-marquee-play {
-        display: inline-flex;
-    }
-
-    .hero.hero-marquee-playing .hero-marquee-track {
         animation: rekansHeroTicker 3s linear infinite !important;
-        will-change: transform;
+        animation-duration: 3s !important;
+        animation-iteration-count: infinite !important;
+        animation-play-state: running !important;
     }
 }
 
