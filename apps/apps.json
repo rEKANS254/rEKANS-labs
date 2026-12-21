@@ -2,14 +2,14 @@
   "apps": [
     {
       "name": "Password Generator",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "description": "Generate customizable passwords with adjustable length, character options, strength feedback and passphrase generation.",
       "platform": "Android",
       "category": "Security",
-      "fileSize": "9.9 MB",
+      "fileSize": "1.4 MB",
       "icon": "apps/icons/password-generator.png",
       "iconStyle": "plain",
-      "apk": "https://github.com/rEKANS254/rEKANS-labs/releases/download/password-generator-v1.1.1/password-generator-v1.1.1.apk",
+      "apk": "apps/downloads/password-generator-v1.2.0.apk",
       "details": "apps/password-generator.html"
     },
     {

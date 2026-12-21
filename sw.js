@@ -5,7 +5,7 @@
 
 "use strict";
 
-const CACHE_VERSION = "rekans-labs-v19";
+const CACHE_VERSION = "rekans-labs-v20";
 const OFFLINE_URL = "offline.html";
 
 const PRECACHE_URLS = [
