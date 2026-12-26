@@ -107,6 +107,75 @@
 </head>
 
 <body>
+    <!-- SIMPLE SEASONAL GREETING BANNER -->
+    <div id="seasonal-greeting-banner" class="seasonal-greeting-banner" hidden></div>
+
+    <script>
+    (function () {
+        "use strict";
+
+        var banner = document.getElementById("seasonal-greeting-banner");
+        if (!banner) return;
+
+        var htmlEl = document.documentElement;
+
+        function getGreeting(date) {
+            var month = date.getMonth() + 1;
+            var day = date.getDate();
+
+            // Christmas: December 1–30
+            if (month === 12 && day >= 1 && day <= 30) {
+                return { event: "christmas", text: "🎄 Merry Christmas! 🎅" };
+            }
+            // New Year's Eve: December 31
+            if (month === 12 && day === 31) {
+                return { event: "new-year-eve", text: "🎆 Happy New Year's Eve!" };
+            }
+            // New Year's Day: January 1
+            if (month === 1 && day === 1) {
+                return { event: "new-year-day", text: "🎉 Happy New Year!" };
+            }
+            // January 2 onward: no banner
+            return { event: "none", text: "" };
+        }
+
+        function updateBanner() {
+            var now = new Date();
+            var g = getGreeting(now);
+
+            if (g.event === "none") {
+                banner.hidden = true;
+                banner.className = "seasonal-greeting-banner";
+                htmlEl.removeAttribute("data-seasonal-greeting");
+                return;
+            }
+
+            banner.textContent = g.text;
+            banner.className = "seasonal-greeting-banner visible " + g.event;
+            htmlEl.setAttribute("data-seasonal-greeting", g.event);
+            banner.hidden = false;
+        }
+
+        // Check every minute for date change (cross-midnight support)
+        var timer = setInterval(function () {
+            var now = new Date();
+            var g = getGreeting(now);
+            var currentEvent = htmlEl.getAttribute("data-seasonal-greeting");
+
+            if (g.event === "none") {
+                if (currentEvent !== null) {
+                    updateBanner();
+                }
+            } else if (g.event !== currentEvent) {
+                updateBanner();
+            }
+        }, 60 * 1000);
+
+        // Initial render
+        updateBanner();
+    })();
+    </script>
+
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <!-- VISITOR WELCOME SCREEN -->

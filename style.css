@@ -4658,3 +4658,65 @@ html.seasonal-reduced-motion .christmas-snowman {
         height: 20px;
     }
 }
+
+/* =========================================
+   rEKANS LABS — SIMPLE SEASONAL GREETING BANNER
+   Small horizontal banner at top of page.
+   No animations, no decorations.
+   ========================================= */
+
+.seasonal-greeting-banner {
+    display: none;
+    padding: 0.5rem 0;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.seasonal-greeting-banner.visible {
+    display: block;
+}
+
+.seasonal-greeting-banner.christmas {
+    background: #8B0000;
+    color: #FFFFFF;
+}
+
+.seasonal-greeting-banner.new-year-eve {
+    background: #B8860B;
+    color: #FFFFFF;
+}
+
+.seasonal-greeting-banner.new-year-day {
+    background: #DAA520;
+    color: #000000;
+}
+
+/* Light theme adjustments */
+
+html[data-theme="light"][data-seasonal-greeting="christmas"] .seasonal-greeting-banner.christmas {
+    background: #8B0000;
+    color: #FFFFFF;
+}
+
+html[data-theme="light"][data-seasonal-greeting="new-year-eve"] .seasonal-greeting-banner.new-year-eve {
+    background: #B8860B;
+    color: #FFFFFF;
+}
+
+html[data-theme="light"][data-seasonal-greeting="new-year-day"] .seasonal-greeting-banner.new-year-day {
+    background: #DAA520;
+    color: #000000;
+}
+
+/* Responsive: smaller padding on mobile */
+
+@media (max-width: 768px) {
+    .seasonal-greeting-banner {
+        font-size: 0.85rem;
+        padding: 0.4rem 0;
+    }
+}
