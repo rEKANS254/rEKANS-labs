@@ -54,10 +54,9 @@
     <meta name="twitter:image" content="https://rekans254.github.io/rEKANS-labs/assets/optimized/social-preview.png">
 
     <link rel="manifest" href="manifest.json">
-    <link rel="stylesheet" href="style.css?v=44">
+    <link rel="stylesheet" href="style.css?v=45">
     <script src="script.js?v=20" defer></script>
     <script src="sponsors.js?v=1" defer></script>
-    <script src="seasonal.js?v=1" defer></script>
     <link rel="canonical" href="https://rekans254.github.io/rEKANS-labs/">
 
     <script type="application/ld+json">
@@ -125,7 +124,7 @@
 
             // Christmas: December 1–30
             if (month === 12 && day >= 1 && day <= 30) {
-                return { event: "christmas", text: "🎄 Merry Christmas! 🎅" };
+                return { event: "christmas", text: "🎄 Merry Christmas from rEKANS Labs" };
             }
             // New Year's Eve: December 31
             if (month === 12 && day === 31) {
@@ -151,7 +150,7 @@
             }
 
             banner.textContent = g.text;
-            banner.className = "seasonal-greeting-banner visible " + g.event;
+            banner.className = "seasonal-greeting-banner visible";
             htmlEl.setAttribute("data-seasonal-greeting", g.event);
             banner.hidden = false;
         }
@@ -282,10 +281,6 @@
                 <a href="#about">About</a>
                 <a href="advertise.html">Advertise</a>
             </nav>
-
-    <!-- SEASONAL DECORATIONS CONTAINER -->
-    <div id="seasonal-decorations" class="seasonal-decorations" hidden></div>
-    <div id="seasonal-greeting" class="seasonal-greeting" hidden></div>
 
     <!-- MAIN CONTENT -->
     <main id="main-content" tabindex="-1">
