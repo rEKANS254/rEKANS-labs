@@ -4193,41 +4193,6 @@ html[data-seasonal-event="christmas"] .seasonal-greeting {
     100% { transform: translateY(110vh) translateX(20px); }
 }
 
-/* ── NEW YEAR ── */
-
-html[data-seasonal-event="new-year"] .seasonal-greeting {
-    background: rgba(0, 0, 0, 0.85);
-    color: #FFD700;
-    border: 1px solid #FFD700;
-    text-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
-}
-
-.new-year-fireworks {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: 6;
-    pointer-events: none;
-}
-
-.ny-sparkle {
-    position: fixed;
-    width: 6px;
-    height: 6px;
-    background: #FFD700;
-    border-radius: 50%;
-    box-shadow: 0 0 12px #FFD700;
-    animation: sparkle-pulse 1.5s infinite alternate;
-    z-index: 7;
-}
-
-@keyframes sparkle-pulse {
-    from { transform: scale(0.5); opacity: 0.4; }
-    to { transform: scale(1.2); opacity: 1; }
-}
-
 /* ── VALENTINE'S DAY ── */
 
 html[data-seasonal-event="valentine"] .seasonal-greeting {
@@ -4378,11 +4343,6 @@ html[data-theme="light"][data-seasonal-event="christmas"] .seasonal-greeting {
     color: #FFFFFF;
 }
 
-html[data-theme="light"][data-seasonal-event="new-year"] .seasonal-greeting {
-    background: #000000;
-    color: #FFD700;
-}
-
 html[data-theme="light"][data-seasonal-event="valentine"] .seasonal-greeting {
     background: #FF69B4;
     color: #FFFFFF;
@@ -4464,4 +4424,237 @@ html[data-theme="light"][data-seasonal-event="halloween"] .seasonal-greeting {
 .install-button {
     z-index: 20;
     position: relative;
+}
+
+/* ── UPDATED NEW YEAR (January 1) ── */
+
+html[data-seasonal-event="new-year"] .seasonal-greeting {
+    background: rgba(0, 210, 255, 0.9);
+    color: #FFFFFF;
+    border: 1px solid #FFD700;
+    text-shadow: 0 0 8px rgba(0, 210, 255, 0.5);
+}
+
+.ny-particle {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    animation: ny-particle-float linear infinite;
+    z-index: 7;
+}
+
+.ny-particle:nth-child(odd) {
+    background: #FFD700;
+    box-shadow: 0 0 12px #FFD700;
+}
+
+.ny-particle:nth-child(even) {
+    background: var(--sky-blue);
+    box-shadow: 0 0 12px var(--sky-blue);
+}
+
+@keyframes ny-particle-float {
+    0% { transform: translateY(110vh) translateX(0) scale(1); opacity: 0; }
+    10% { opacity: 0.8; }
+    90% { opacity: 0.8; }
+    100% { transform: translateY(-10vh) translateX(30px) scale(0.5); opacity: 0; }
+}
+
+html[data-theme="light"][data-seasonal-event="new-year"] .seasonal-greeting {
+    background: var(--sky-blue);
+    color: #FFFFFF;
+}
+
+/* ── NEW YEAR'S EVE (December 31) ── */
+
+html[data-seasonal-event="new-year-eve"] .seasonal-greeting {
+    background: rgba(200, 16, 46, 0.95);
+    color: #FFD700;
+    border: 1px solid #FFD700;
+    text-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+    box-shadow: 0 0 20px rgba(200, 16, 46, 0.4);
+}
+
+.nye-particle {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    animation: nye-particle-burst linear infinite;
+    z-index: 7;
+}
+
+.nye-particle:nth-child(3n+1) {
+    background: #FFD700;
+    box-shadow: 0 0 15px #FFD700;
+}
+
+.nye-particle:nth-child(3n+2) {
+    background: var(--red);
+    box-shadow: 0 0 15px var(--red);
+}
+
+.nye-particle:nth-child(3n+3) {
+    background: #FFFFFF;
+    box-shadow: 0 0 15px #FFFFFF;
+}
+
+@keyframes nye-particle-burst {
+    0% { transform: translate(0, 0) scale(0); opacity: 0; }
+    20% { transform: translate(var(--tx), var(--ty)) scale(1); opacity: 1; }
+    100% { transform: translate(var(--tx), var(--ty)) scale(0.3); opacity: 0; }
+}
+
+/* ── CHRISTMAS TREES ── */
+
+.christmas-tree {
+    position: fixed;
+    width: 0;
+    height: 0;
+    border-left: 18px solid transparent;
+    border-right: 18px solid transparent;
+    border-bottom: 30px solid var(--red);
+    animation: tree-bob linear infinite;
+    z-index: 7;
+    box-shadow: 0 0 12px rgba(200, 16, 46, 0.4);
+}
+
+.christmas-tree::before {
+    content: "★";
+    position: absolute;
+    top: -16px;
+    left: -8px;
+    color: #FFD700;
+    font-size: 16px;
+}
+
+@keyframes tree-bob {
+    0% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-8px) scale(1.05); }
+    100% { transform: translateY(0) scale(1); }
+}
+
+/* ── CHRISTMAS GIFTS ── */
+
+.christmas-gift {
+    position: fixed;
+    width: 22px;
+    height: 22px;
+    background: var(--sky-blue);
+    border: 3px solid #FFFFFF;
+    animation: gift-bounce linear infinite;
+    z-index: 7;
+    box-shadow: 0 0 10px rgba(0, 210, 255, 0.4);
+}
+
+.christmas-gift::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: #FFFFFF;
+    transform: translateY(-50%);
+}
+
+.christmas-gift::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    bottom: 0;
+    width: 4px;
+    background: #FFFFFF;
+    transform: translateX(-50%);
+}
+
+@keyframes gift-bounce {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+
+/* ── CHRISTMAS SNOWMAN ── */
+
+.christmas-snowman {
+    position: fixed;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: #FFFFFF;
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+    animation: snowman-bob linear infinite;
+    z-index: 7;
+}
+
+.christmas-snowman::before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 8px;
+    background: #000000;
+    border-radius: 50%;
+}
+
+.christmas-snowman::after {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    width: 4px;
+    height: 4px;
+    background: #000000;
+    border-radius: 50%;
+}
+
+@keyframes snowman-bob {
+    0% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-6px) scale(1.02); }
+    100% { transform: translateY(0) scale(1); }
+}
+
+/* ── UPDATED REDUCED MOTION ── */
+
+html.seasonal-reduced-motion .ny-particle,
+html.seasonal-reduced-motion .nye-particle,
+html.seasonal-reduced-motion .christmas-tree,
+html.seasonal-reduced-motion .christmas-gift,
+html.seasonal-reduced-motion .christmas-snowman {
+    animation: none !important;
+    opacity: 0.6 !important;
+}
+
+/* ── UPDATED MOBILE ADJUSTMENTS ── */
+
+@media (max-width: 768px) {
+    .ny-particle {
+        width: 6px;
+        height: 6px;
+    }
+
+    .nye-particle {
+        width: 8px;
+        height: 8px;
+    }
+
+    .christmas-tree {
+        border-left-width: 14px;
+        border-right-width: 14px;
+        border-bottom-width: 24px;
+    }
+
+    .christmas-gift {
+        width: 18px;
+        height: 18px;
+    }
+
+    .christmas-snowman {
+        width: 20px;
+        height: 20px;
+    }
 }

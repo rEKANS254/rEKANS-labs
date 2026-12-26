@@ -8,6 +8,7 @@
 
     // ── Event identifiers ──────────────────────────────────────────
     const EVENT_NEW_YEAR = "new-year";
+    const EVENT_NEW_YEAR_EVE = "new-year-eve";
     const EVENT_VALENTINE = "valentine";
     const EVENT_EASTER = "easter";
     const EVENT_HALLOWEEN = "halloween";
@@ -16,6 +17,7 @@
 
     const ALL_EVENTS = [
         EVENT_NEW_YEAR,
+        EVENT_NEW_YEAR_EVE,
         EVENT_VALENTINE,
         EVENT_EASTER,
         EVENT_HALLOWEEN,
@@ -43,20 +45,23 @@
     let manualEvent = EVENT_NONE;
     let overrideAuto = false;
     let activeEvent = EVENT_NONE;
+    let dateCheckTimer = null;
 
     // ── Date utilities ─────────────────────────────────────────────
 
-    function isSameMonthDay(month, day) {
-        const today = new Date();
-        return today.getMonth() + 1 === month && today.getDate() === day;
+    function getToday() {
+        return new Date();
     }
 
-    function isDateRange(startMonth, startDay, endMonth, endDay) {
-        const today = new Date();
-        const y = today.getFullYear();
+    function isSameMonthDay(date, month, day) {
+        return date.getMonth() + 1 === month && date.getDate() === day;
+    }
+
+    function isDateRange(date, startMonth, startDay, endMonth, endDay) {
+        const y = date.getFullYear();
         const start = new Date(y, startMonth - 1, startDay);
         const end = new Date(y, endMonth - 1, endDay);
-        return today >= start && today <= end;
+        return date >= start && date <= end;
     }
 
     /* Calculate Easter Sunday using the Anonymous Gregorian Computus.
@@ -79,24 +84,29 @@
         return new Date(year, month - 1, day);
     }
 
-    function isEasterPeriod() {
-        const today = new Date();
-        const y = today.getFullYear();
+    function isEasterPeriod(date) {
+        const y = date.getFullYear();
         const easter = computeEaster(y);
-        // Easter period: from Good Friday (2 days before) through Easter Monday (1 day after)
         const start = new Date(easter.getTime() - 2 * 24 * 60 * 60 * 1000);
         const end = new Date(easter.getTime() + 1 * 24 * 60 * 60 * 1000);
-        return today >= start && today <= end;
+        return date >= start && date <= end;
     }
 
     // ── Event detection ────────────────────────────────────────────
 
-    function detectAutomaticEvent() {
-        if (isDateRange(12, 1, 12, 26)) return EVENT_CHRISTMAS;
-        if (isSameMonthDay(10, 31)) return EVENT_HALLOWEEN;
-        if (isSameMonthDay(2, 14)) return EVENT_VALENTINE;
-        if (isSameMonthDay(1, 1)) return EVENT_NEW_YEAR;
-        if (isEasterPeriod()) return EVENT_EASTER;
+    function detectAutomaticEvent(date) {
+        // Christmas: December 1–30
+        if (isDateRange(date, 12, 1, 12, 30)) return EVENT_CHRISTMAS;
+        // New Year's Eve: December 31
+        if (isSameMonthDay(date, 12, 31)) return EVENT_NEW_YEAR_EVE;
+        // New Year's Day: January 1
+        if (isSameMonthDay(date, 1, 1)) return EVENT_NEW_YEAR;
+        // Halloween: October 31
+        if (isSameMonthDay(date, 10, 31)) return EVENT_HALLOWEEN;
+        // Valentine's Day: February 14
+        if (isSameMonthDay(date, 2, 14)) return EVENT_VALENTINE;
+        // Easter period
+        if (isEasterPeriod(date)) return EVENT_EASTER;
         return EVENT_NONE;
     }
 
@@ -106,7 +116,7 @@
             return manualEvent;
         }
         if (currentMode === MODE_AUTOMATIC && !overrideAuto) {
-            return detectAutomaticEvent();
+            return detectAutomaticEvent(getToday());
         }
         if (currentMode === MODE_AUTOMATIC && overrideAuto && manualEvent !== EVENT_NONE) {
             return manualEvent;
@@ -277,6 +287,102 @@
         eggs.forEach((e) => e.remove());
     }
 
+    function createTree() {
+        const tree = document.createElement("div");
+        tree.className = "christmas-tree";
+        tree.style.left = Math.random() * 90 + "vw";
+        tree.style.bottom = "20px";
+        tree.style.animationDuration = (Math.random() * 2 + 3) + "s";
+        tree.style.animationDelay = Math.random() * 3 + "s";
+        return tree;
+    }
+
+    function startTrees() {
+        if (!decorationsEl) return;
+        const count = window.innerWidth < 768 ? 3 : 6;
+        for (let i = 0; i < count; i++) {
+            decorationsEl.appendChild(createTree());
+        }
+    }
+
+    function stopTrees() {
+        if (!decorationsEl) return;
+        const trees = decorationsEl.querySelectorAll(".christmas-tree");
+        trees.forEach((t) => t.remove());
+    }
+
+    function createGift() {
+        const gift = document.createElement("div");
+        gift.className = "christmas-gift";
+        gift.style.left = Math.random() * 90 + "vw";
+        gift.style.bottom = "20px";
+        gift.style.animationDuration = (Math.random() * 2 + 4) + "s";
+        gift.style.animationDelay = Math.random() * 3 + "s";
+        return gift;
+    }
+
+    function startGifts() {
+        if (!decorationsEl) return;
+        const count = window.innerWidth < 768 ? 3 : 6;
+        for (let i = 0; i < count; i++) {
+            decorationsEl.appendChild(createGift());
+        }
+    }
+
+    function stopGifts() {
+        if (!decorationsEl) return;
+        const gifts = decorationsEl.querySelectorAll(".christmas-gift");
+        gifts.forEach((g) => g.remove());
+    }
+
+    function createSnowman() {
+        const snowman = document.createElement("div");
+        snowman.className = "christmas-snowman";
+        snowman.style.left = Math.random() * 90 + "vw";
+        snowman.style.bottom = "20px";
+        snowman.style.animationDuration = (Math.random() * 2 + 3) + "s";
+        snowman.style.animationDelay = Math.random() * 3 + "s";
+        return snowman;
+    }
+
+    function startSnowmen() {
+        if (!decorationsEl) return;
+        const count = window.innerWidth < 768 ? 2 : 4;
+        for (let i = 0; i < count; i++) {
+            decorationsEl.appendChild(createSnowman());
+        }
+    }
+
+    function stopSnowmen() {
+        if (!decorationsEl) return;
+        const snowmen = decorationsEl.querySelectorAll(".christmas-snowman");
+        snowmen.forEach((s) => s.remove());
+    }
+
+    function createCelebrationParticle() {
+        const particle = document.createElement("div");
+        particle.className = "celebration-particle";
+        particle.style.left = Math.random() * 100 + "vw";
+        particle.style.top = Math.random() * 100 + "vh";
+        particle.style.animationDuration = (Math.random() * 2 + 1) + "s";
+        particle.style.animationDelay = Math.random() * 3 + "s";
+        return particle;
+    }
+
+    function startCelebrationParticles() {
+        if (!decorationsEl) return;
+        const count = window.innerWidth < 768 ? 15 : 30;
+        for (let i = 0; i < count; i++) {
+            decorationsEl.appendChild(createCelebrationParticle());
+        }
+    }
+
+    function stopCelebrationParticles() {
+        if (!decorationsEl) return;
+        const particles = decorationsEl.querySelectorAll(".celebration-particle");
+        particles.forEach((p) => p.remove());
+    }
+
     // ── Event application ──────────────────────────────────────────
 
     function applyChristmas() {
@@ -306,6 +412,11 @@
             logo.parentElement.insertBefore(hat, logo.nextSibling);
         }
 
+        // Christmas trees, gifts, snowmen
+        startTrees();
+        startGifts();
+        startSnowmen();
+
         // Greeting
         setGreeting("Merry Christmas from rEKANS Labs 🎄");
 
@@ -313,10 +424,10 @@
         startSnow();
     }
 
-    function applyNewYear() {
+    function applyNewYearEve() {
         if (!decorationsEl) return;
         decorationsEl.hidden = false;
-        htmlEl.setAttribute("data-seasonal-event", EVENT_NEW_YEAR);
+        htmlEl.setAttribute("data-seasonal-event", EVENT_NEW_YEAR_EVE);
         htmlEl.setAttribute("data-seasonal-mode", currentMode);
 
         // Fireworks canvas
@@ -326,21 +437,42 @@
         canvas.height = window.innerHeight;
         decorationsEl.appendChild(canvas);
 
-        setGreeting("Happy New Year from rEKANS Labs ✨");
-
-        // Gold sparkles
-        const sparkleCount = window.innerWidth < 768 ? 12 : 25;
-        for (let i = 0; i < sparkleCount; i++) {
-            const sparkle = document.createElement("div");
-            sparkle.className = "ny-sparkle";
-            sparkle.style.left = Math.random() * 100 + "vw";
-            sparkle.style.top = Math.random() * 100 + "vh";
-            sparkle.style.animationDuration = (Math.random() * 2 + 1) + "s";
-            sparkle.style.animationDelay = Math.random() * 3 + "s";
-            decorationsEl.appendChild(sparkle);
+        // Gold and red celebration particles
+        const particleCount = window.innerWidth < 768 ? 15 : 30;
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement("div");
+            particle.className = "nye-particle";
+            particle.style.left = Math.random() * 100 + "vw";
+            particle.style.top = Math.random() * 100 + "vh";
+            particle.style.animationDuration = (Math.random() * 2 + 1) + "s";
+            particle.style.animationDelay = Math.random() * 3 + "s";
+            decorationsEl.appendChild(particle);
         }
 
-        startSnow();
+        // Greeting
+        setGreeting("Happy New Year's Eve from rEKANS Labs 🎉");
+    }
+
+    function applyNewYear() {
+        if (!decorationsEl) return;
+        decorationsEl.hidden = false;
+        htmlEl.setAttribute("data-seasonal-event", EVENT_NEW_YEAR);
+        htmlEl.setAttribute("data-seasonal-mode", currentMode);
+
+        // Gold and cyan celebration particles
+        const particleCount = window.innerWidth < 768 ? 12 : 25;
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement("div");
+            particle.className = "ny-particle";
+            particle.style.left = Math.random() * 100 + "vw";
+            particle.style.top = Math.random() * 100 + "vh";
+            particle.style.animationDuration = (Math.random() * 2 + 1) + "s";
+            particle.style.animationDelay = Math.random() * 3 + "s";
+            decorationsEl.appendChild(particle);
+        }
+
+        // Greeting
+        setGreeting("Happy New Year! from rEKANS Labs ✨");
     }
 
     function applyValentine() {
@@ -378,6 +510,7 @@
 
     const EVENT_APPLYERS = {
         [EVENT_CHRISTMAS]: applyChristmas,
+        [EVENT_NEW_YEAR_EVE]: applyNewYearEve,
         [EVENT_NEW_YEAR]: applyNewYear,
         [EVENT_VALENTINE]: applyValentine,
         [EVENT_EASTER]: applyEaster,
@@ -436,7 +569,8 @@
         const eventOptions = [
             { value: EVENT_NONE, label: "None" },
             { value: EVENT_CHRISTMAS, label: "Christmas" },
-            { value: EVENT_NEW_YEAR, label: "New Year" },
+            { value: EVENT_NEW_YEAR_EVE, label: "New Year's Eve" },
+            { value: EVENT_NEW_YEAR, label: "New Year's Day" },
             { value: EVENT_VALENTINE, label: "Valentine's Day" },
             { value: EVENT_EASTER, label: "Easter" },
             { value: EVENT_HALLOWEEN, label: "Halloween" }
@@ -506,19 +640,47 @@
         applyEvent(eventId);
     }
 
+    // ── Cross-midnight date detection ──────────────────────────────
+
+    function startDateWatch() {
+        if (dateCheckTimer) return;
+        // Check every minute whether the date/event has changed
+        dateCheckTimer = setInterval(() => {
+            const newEvent = detectAutomaticEvent(getToday());
+            if (currentMode === MODE_AUTOMATIC && !overrideAuto && newEvent !== activeEvent) {
+                refresh();
+            }
+        }, 60 * 1000);
+    }
+
+    function stopDateWatch() {
+        if (dateCheckTimer) {
+            clearInterval(dateCheckTimer);
+            dateCheckTimer = null;
+        }
+    }
+
     // ── Resize handler ─────────────────────────────────────────────
 
     let resizeTimeout = null;
     window.addEventListener("resize", () => {
         if (resizeTimeout) clearTimeout(resizeTimeout);
         resizeTimeout = setTimeout(() => {
-            // Recreate animated elements at new density
             stopSnow();
             stopHearts();
             stopPumpkins();
             stopEggs();
-            if (activeEvent === EVENT_CHRISTMAS || activeEvent === EVENT_NEW_YEAR) {
+            stopTrees();
+            stopGifts();
+            stopSnowmen();
+            stopCelebrationParticles();
+            if (activeEvent === EVENT_CHRISTMAS) {
                 startSnow();
+                startTrees();
+                startGifts();
+                startSnowmen();
+            } else if (activeEvent === EVENT_NEW_YEAR_EVE || activeEvent === EVENT_NEW_YEAR) {
+                startCelebrationParticles();
             } else if (activeEvent === EVENT_VALENTINE) {
                 startHearts();
             } else if (activeEvent === EVENT_HALLOWEEN) {
@@ -560,6 +722,9 @@
         // Add reduced motion class if needed
         handleReducedMotion();
 
+        // Start cross-midnight date watch
+        startDateWatch();
+
         // Create mode selector (hidden by default)
         const selector = createModeSelector();
         if (selector) {
@@ -587,7 +752,9 @@
         getOverrideAuto: () => overrideAuto,
         refresh,
         detectAutomaticEvent,
-        computeEaster
+        computeEaster,
+        startDateWatch,
+        stopDateWatch
     };
 
 })();
