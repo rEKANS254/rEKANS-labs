@@ -530,7 +530,7 @@ window.addEventListener(
 
     if (!container) return;
 
-    const cataloguePath = "apps/apps.json";
+    const cataloguePath = "apps/apps.json?v=1.2.1";
 
     function safeLocalPath(value, extension) {
         if (typeof value !== "string") return null;
@@ -557,6 +557,35 @@ window.addEventListener(
         return path;
     }
 
+    function safeHttpsUrl(value) {
+        if (typeof value !== "string") return null;
+
+        const raw = value.trim();
+
+        if (!raw || !/^https:\/\//i.test(raw) || /[\s<>"']/.test(raw)) return null;
+
+        try {
+            const parsed = new URL(raw);
+
+            if (
+                parsed.protocol !== "https:" ||
+                !parsed.hostname ||
+                parsed.username ||
+                parsed.password
+            ) {
+                return null;
+            }
+
+            return parsed.href;
+        } catch (error) {
+            return null;
+        }
+    }
+
+    function safeResourceUrl(value, extension) {
+        return safeLocalPath(value, extension) || safeHttpsUrl(value);
+    }
+
     function createTextElement(tag, className, value) {
         const element = document.createElement(tag);
 
@@ -578,7 +607,7 @@ window.addEventListener(
             return null;
         }
 
-        const apkPath = safeLocalPath(app.apk, ".apk");
+        const apkPath = safeResourceUrl(app.apk, ".apk");
 
         if (!apkPath) return null;
 

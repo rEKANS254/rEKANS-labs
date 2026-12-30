@@ -8,7 +8,7 @@
       "category": "Security",
       "fileSize": "2.25 MB",
       "icon": "apps/icons/password-generator.png",
-      "apk": "apps/downloads/password-generator-v1.2.1.apk",
+      "apk": "https://github.com/rEKANS254/Password-Generator/releases/download/v1.2.1/Password-Generator-v1.2.1.apk",
       "details": "apps/password-generator.html"
     }
   ]
