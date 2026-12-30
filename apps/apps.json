@@ -1,3 +1,15 @@
 {
-  "apps": []
+  "apps": [
+    {
+      "name": "Password Generator",
+      "version": "1.2.1",
+      "description": "Generate strong random passwords offline with adjustable length (4-128), character type options, exclude-similar filtering, strength feedback and one-tap copy.",
+      "platform": "Android",
+      "category": "Security",
+      "fileSize": "2.25 MB",
+      "icon": "apps/icons/password-generator.png",
+      "apk": "apps/downloads/password-generator-v1.2.1.apk",
+      "details": "apps/password-generator.html"
+    }
+  ]
 }
