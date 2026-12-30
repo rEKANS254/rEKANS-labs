@@ -5,7 +5,7 @@
 
 "use strict";
 
-const CACHE_VERSION = "rekans-labs-v23";
+const CACHE_VERSION = "rekans-labs-v24";
 const OFFLINE_URL = "offline.html";
 
 const PRECACHE_URLS = [
@@ -19,8 +19,8 @@ const PRECACHE_URLS = [
     "404.html",
     "manifest.json",
     "style.css?v=45",
-    "script.js?v=20",
-    "apps/apps.json",
+    "script.js?v=21",
+    "apps/apps.json?v=1.2.1",
     "data/partners.json",
     "advertise.html",
     "advertise.css?v=1",
@@ -149,7 +149,8 @@ self.addEventListener("fetch", (event) => {
                     return response;
                 })
                 .catch(async () => {
-                    const cached = await caches.match(request);
+                    const cached = (await caches.match(request)) ||
+                        (await caches.match("apps/apps.json?v=1.2.1"));
 
                     if (cached) return cached;
 
