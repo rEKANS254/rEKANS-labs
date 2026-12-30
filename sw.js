@@ -5,7 +5,7 @@
 
 "use strict";
 
-const CACHE_VERSION = "rekans-labs-v22";
+const CACHE_VERSION = "rekans-labs-v23";
 const OFFLINE_URL = "offline.html";
 
 const PRECACHE_URLS = [
@@ -126,6 +126,37 @@ self.addEventListener("fetch", (event) => {
                             headers: { "Content-Type": "text/html; charset=utf-8" }
                         }
                     );
+                })
+        );
+
+        return;
+    }
+
+    // Always prefer fresh catalogue data when online; fall back to cache offline.
+    if (url.pathname.endsWith("/apps/apps.json")) {
+        event.respondWith(
+            fetch(request)
+                .then((response) => {
+                    if (response && response.ok) {
+                        const copy = response.clone();
+
+                        caches
+                            .open(CACHE_VERSION)
+                            .then((cache) => cache.put(request, copy))
+                            .catch(() => {});
+                    }
+
+                    return response;
+                })
+                .catch(async () => {
+                    const cached = await caches.match(request);
+
+                    if (cached) return cached;
+
+                    return new Response(JSON.stringify({ apps: [] }), {
+                        status: 200,
+                        headers: { "Content-Type": "application/json" }
+                    });
                 })
         );
 
