@@ -2,14 +2,13 @@
   "apps": [
     {
       "name": "Password Generator",
-      "version": "1.2.0",
-      "description": "Generate customizable passwords with adjustable length, character options, strength feedback and passphrase generation.",
+      "version": "1.2.1",
+      "description": "Generate strong random passwords offline with adjustable length (4-128), character type options, exclude-similar filtering, strength feedback and one-tap copy.",
       "platform": "Android",
       "category": "Security",
-      "fileSize": "1.4 MB",
+      "fileSize": "2.25 MB",
       "icon": "apps/icons/password-generator.png",
-      "iconStyle": "plain",
-      "apk": "apps/downloads/password-generator-v1.2.0.apk",
+      "apk": "https://github.com/rEKANS254/Password-Generator/releases/download/v1.2.1/Password-Generator-v1.2.1.apk",
       "details": "apps/password-generator.html"
     },
     {
