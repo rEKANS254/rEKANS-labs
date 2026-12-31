@@ -667,7 +667,7 @@ if (clearFiltersButton && searchInput) {
         loadingApps = true;
 
         try {
-            const response = await fetch("apps/apps.json?v=1.2.1", {
+            const response = await fetch("apps/apps.json?v=1.2.2", {
                 cache: "no-cache"
             });
 
@@ -1074,7 +1074,7 @@ window.addEventListener(
 
     if (!container) return;
 
-    const cataloguePath = "apps/apps.json?v=1.2.1";
+    const cataloguePath = "apps/apps.json?v=1.2.2";
     const safeSegment = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
     const reducedMotion =
         typeof window.matchMedia === "function" &&
